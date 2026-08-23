@@ -1,4 +1,5 @@
 import { validatePackDocument } from './pack-validator.js';
+import { compareCodeUnits } from './deterministic-order.js';
 import type { ValidationIssue } from './types.js';
 
 export interface ReleasePayloads {
@@ -27,7 +28,7 @@ function validateRecordOrder(
   if (!Array.isArray(value)) return;
   const ids = value.map((entry) => record(entry)?.id);
   if (!ids.every((id) => typeof id === 'string')) return;
-  if (JSON.stringify(ids) !== JSON.stringify([...ids].sort())) {
+  if (JSON.stringify(ids) !== JSON.stringify([...ids].sort(compareCodeUnits))) {
     issues.push({
       code: 'release-payload.record-order',
       path: `/data/${collection}.json`,

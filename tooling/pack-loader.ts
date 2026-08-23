@@ -1,7 +1,9 @@
-import { readdir } from 'node:fs/promises';
+import { opendir } from 'node:fs/promises';
 
 import { parse } from 'yaml';
 
+import { CONTRACT_LIMITS } from './contract-limits.js';
+import { compareCodeUnits } from './deterministic-order.js';
 import {
   openAnchoredDirectory,
   openChildDirectory,
@@ -20,48 +22,178 @@ const COLLECTIONS = [
 ] as const;
 type CollectionName = (typeof COLLECTIONS)[number];
 
+interface AuthoringSnapshot {
+  config: Buffer;
+  pack: Buffer;
+  collections: Map<CollectionName, Array<{ name: string; bytes: Buffer }>>;
+}
+
+async function captureAuthoring(packRoot: AnchoredDirectory): Promise<AuthoringSnapshot> {
+  let entryCount = 0;
+  let totalRecords = 0;
+  let totalBytes = 0;
+  let unsupportedEntry: string | undefined;
+  const account = async (directory: AnchoredDirectory, relativePath: string): Promise<Buffer> => {
+    const remainingTotalBytes = CONTRACT_LIMITS.authoring.totalBytes - totalBytes;
+    let bytes: Buffer;
+    try {
+      bytes = await readRegularFile(
+        directory,
+        relativePath,
+        CONTRACT_LIMITS.authoring.perFileBytes,
+        remainingTotalBytes,
+      );
+    } catch (error) {
+      if (/total-byte limit/i.test((error as Error).message)) {
+        throw new Error(
+          `Authoring total-byte limit exceeded (${CONTRACT_LIMITS.authoring.totalBytes})`,
+        );
+      }
+      throw error;
+    }
+    totalBytes += bytes.length;
+    return bytes;
+  };
+  const encounter = (): void => {
+    entryCount += 1;
+    if (entryCount > CONTRACT_LIMITS.authoring.fileCount) {
+      throw new Error(`Authoring file-count limit exceeded (${CONTRACT_LIMITS.authoring.fileCount})`);
+    }
+  };
+
+  const config = await account(packRoot, 'canon-pack.config.yaml');
+  const collections = new Map<CollectionName, Array<{ name: string; bytes: Buffer }>>();
+  let pack: Buffer | undefined;
+  const sourceRoot = await openChildDirectory(packRoot, 'src');
+  try {
+    const sourceEntries = await opendir(sourceRoot.path);
+    for await (const entry of sourceEntries) {
+      encounter();
+      if (entry.name === 'pack.yaml') {
+        if (!entry.isFile() || entry.isSymbolicLink()) {
+          unsupportedEntry ??= 'pack.yaml must be a regular file';
+        } else {
+          pack = await account(sourceRoot, entry.name);
+        }
+        continue;
+      }
+      if (!(COLLECTIONS as readonly string[]).includes(entry.name)) {
+        unsupportedEntry ??= `Unsupported authoring entry: ${entry.name}`;
+        continue;
+      }
+      if (!entry.isDirectory() || entry.isSymbolicLink()) {
+        unsupportedEntry ??= `${entry.name} must be a regular directory`;
+        continue;
+      }
+
+      const name = entry.name as CollectionName;
+      const records: Array<{ name: string; bytes: Buffer }> = [];
+      collections.set(name, records);
+      const collection = await openChildDirectory(sourceRoot, name);
+      try {
+        const recordEntries = await opendir(collection.path);
+        let collectionEntries = 0;
+        for await (const record of recordEntries) {
+          collectionEntries += 1;
+          if (collectionEntries > CONTRACT_LIMITS.authoring.collectionRecords) {
+            throw new Error(`Authoring collection entry limit exceeded: ${name}`);
+          }
+          if (!record.isFile() || record.isSymbolicLink() || !record.name.endsWith('.yaml')) {
+            encounter();
+            unsupportedEntry ??= `Unsupported authoring entry: ${name}/${record.name}`;
+            continue;
+          }
+          totalRecords += 1;
+          if (totalRecords > CONTRACT_LIMITS.authoring.totalRecords) {
+            throw new Error(
+              `Authoring total-record limit exceeded (${CONTRACT_LIMITS.authoring.totalRecords})`,
+            );
+          }
+          encounter();
+          records.push({ name: record.name, bytes: await account(collection, record.name) });
+        }
+      } finally {
+        await collection.handle.close();
+      }
+    }
+  } finally {
+    await sourceRoot.handle.close();
+  }
+
+  if (totalRecords > CONTRACT_LIMITS.authoring.totalRecords) {
+    throw new Error(
+      `Authoring total-record limit exceeded (${CONTRACT_LIMITS.authoring.totalRecords})`,
+    );
+  }
+  if (unsupportedEntry) throw new Error(unsupportedEntry);
+  if (!pack) throw new Error('pack.yaml is missing');
+  for (const name of COLLECTIONS) {
+    if (!collections.has(name)) throw new Error(`Authoring collection is missing: ${name}`);
+  }
+  return { config, pack, collections };
+}
+
 function parseYaml(bytes: Buffer, relativePath: string): unknown {
   try {
-    return parse(bytes.toString('utf8'), { uniqueKeys: true });
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    const parsed = parse(text, { uniqueKeys: true }) as unknown;
+    const stack: Array<{ value: unknown; depth: number }> = [{ value: parsed, depth: 0 }];
+    let entries = 0;
+    const countEntries = (count: number): void => {
+      entries += count;
+      if (entries > CONTRACT_LIMITS.jsonMemberElementCount) {
+        throw new Error('YAML member and element limit exceeded');
+      }
+    };
+
+    while (stack.length > 0) {
+      const current = stack.pop()!;
+      if (typeof current.value === 'string') {
+        if (current.value.length > CONTRACT_LIMITS.stringCodeUnits) {
+          throw new Error('YAML string code unit limit exceeded');
+        }
+        continue;
+      }
+      if (!current.value || typeof current.value !== 'object') continue;
+      if (current.depth >= CONTRACT_LIMITS.nestingDepth) {
+        throw new Error('YAML nesting depth limit exceeded');
+      }
+      if (Array.isArray(current.value)) {
+        if (current.value.length > CONTRACT_LIMITS.jsonContainerEntries) {
+          throw new Error('YAML container entry limit exceeded');
+        }
+        countEntries(current.value.length);
+        for (const value of current.value) stack.push({ value, depth: current.depth + 1 });
+        continue;
+      }
+
+      const members = Object.entries(current.value as Record<string, unknown>);
+      if (members.length > CONTRACT_LIMITS.jsonContainerEntries) {
+        throw new Error('YAML member limit exceeded');
+      }
+      countEntries(members.length);
+      for (const [key, value] of members) {
+        if (key.length > CONTRACT_LIMITS.stringCodeUnits) {
+          throw new Error('YAML string code unit limit exceeded');
+        }
+        stack.push({ value, depth: current.depth + 1 });
+      }
+    }
+    return parsed;
   } catch (error) {
     throw new Error(`Invalid YAML in ${relativePath}: ${(error as Error).message}`);
   }
 }
 
-async function loadCollection(
-  sourceRoot: AnchoredDirectory,
-  name: CollectionName,
-): Promise<unknown[]> {
-  const directory = await openChildDirectory(sourceRoot, name);
-  try {
-    const entries = await readdir(directory.path, { withFileTypes: true });
-    const records: unknown[] = [];
-    for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
-      if (!entry.isFile() || entry.isSymbolicLink() || !entry.name.endsWith('.yaml')) {
-        throw new Error(`Unsupported authoring entry: ${name}/${entry.name}`);
-      }
-      records.push(
-        parseYaml(await readRegularFile(directory, entry.name), `${name}/${entry.name}`),
-      );
-    }
-    return records;
-  } finally {
-    await directory.handle.close();
-  }
-}
-
 export async function loadPack(packRootInput: string): Promise<AuthoringPack> {
   const packRoot = await openAnchoredDirectory(packRootInput);
-  let sourceRoot: AnchoredDirectory | undefined;
   try {
-    const config = parseYaml(
-      await readRegularFile(packRoot, 'canon-pack.config.yaml'),
-      'canon-pack.config.yaml',
-    ) as Record<string, unknown>;
+    const snapshot = await captureAuthoring(packRoot);
+    const config = parseYaml(snapshot.config, 'canon-pack.config.yaml') as Record<string, unknown>;
     if (
       config === null ||
       typeof config !== 'object' ||
-      Object.keys(config).sort().join(',') !== 'contractVersion,sourceDirectory' ||
+      Object.keys(config).sort(compareCodeUnits).join(',') !== 'contractVersion,sourceDirectory' ||
       config.contractVersion !== '0.2.0' ||
       config.sourceDirectory !== 'src'
     ) {
@@ -70,37 +202,23 @@ export async function loadPack(packRootInput: string): Promise<AuthoringPack> {
       );
     }
 
-    sourceRoot = await openChildDirectory(packRoot, 'src');
-    const allowed = new Set(['pack.yaml', ...COLLECTIONS]);
-    for (const entry of await readdir(sourceRoot.path, { withFileTypes: true })) {
-      if (!allowed.has(entry.name)) {
-        throw new Error(`Unsupported authoring entry: ${entry.name}`);
-      }
-      if (entry.name === 'pack.yaml' && (!entry.isFile() || entry.isSymbolicLink())) {
-        throw new Error('pack.yaml must be a regular file');
-      }
-      if (entry.name !== 'pack.yaml' && (!entry.isDirectory() || entry.isSymbolicLink())) {
-        throw new Error(`${entry.name} must be a regular directory`);
-      }
-    }
-
-    const pack = parseYaml(await readRegularFile(sourceRoot, 'pack.yaml'), 'pack.yaml');
-    const collections = await Promise.all(
-      COLLECTIONS.map((name) => loadCollection(sourceRoot as AnchoredDirectory, name)),
+    const loadedCollections = COLLECTIONS.map((name) =>
+      snapshot.collections
+        .get(name)!
+        .sort((left, right) => compareCodeUnits(left.name, right.name))
+        .map((record) => parseYaml(record.bytes, `${name}/${record.name}`)),
     );
-
     return {
       contractVersion: '0.2.0',
-      pack,
-      sources: collections[0],
-      containers: collections[1],
-      watchableTypes: collections[2],
-      watchables: collections[3],
-      memberships: collections[4],
-      relationships: collections[5],
+      pack: parseYaml(snapshot.pack, 'pack.yaml'),
+      sources: loadedCollections[0],
+      containers: loadedCollections[1],
+      watchableTypes: loadedCollections[2],
+      watchables: loadedCollections[3],
+      memberships: loadedCollections[4],
+      relationships: loadedCollections[5],
     } as AuthoringPack;
   } finally {
-    if (sourceRoot) await sourceRoot.handle.close();
     await packRoot.handle.close();
   }
 }

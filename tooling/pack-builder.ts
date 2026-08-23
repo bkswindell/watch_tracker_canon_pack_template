@@ -3,6 +3,7 @@ import { lstat, mkdir, readdir, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
 import { canonicalJson, type JsonValue } from './canonical-json.js';
+import { compareCodeUnits } from './deterministic-order.js';
 import { validatePack } from './pack-validator.js';
 import {
   openAnchoredDirectory,
@@ -23,10 +24,11 @@ function canonicalUrn(packId: string, entityId: string): string {
 }
 
 function sortedById<T extends { id: string }>(records: T[]): T[] {
-  return [...records].sort((left, right) => left.id.localeCompare(right.id));
+  return [...records].sort((left, right) => compareCodeUnits(left.id, right.id));
 }
 
-function releasePayloads(pack: AuthoringPack): Map<string, JsonValue> {
+/** Create the payload map used by the production builder. Exported for deterministic-order tests. */
+export function createReleasePayloads(pack: AuthoringPack): Map<string, JsonValue> {
   const entity = <T extends { id: string }>(record: T) => ({
     ...record,
     canonicalUrn: canonicalUrn(pack.pack.id, record.id),
@@ -106,7 +108,7 @@ export async function buildPack(packRoot: string, outputRootInput: string): Prom
     await mkdir(path.join(artifact.path, 'data'), { mode: 0o755 });
     dataDirectory = await openChildDirectory(artifact, 'data');
 
-    const payloads = releasePayloads(validation.pack);
+    const payloads = createReleasePayloads(validation.pack);
     const rendered = new Map<string, string>();
     for (const [relativePath, value] of payloads) {
       rendered.set(relativePath, canonicalJson(value));
@@ -119,7 +121,7 @@ export async function buildPack(packRoot: string, outputRootInput: string): Prom
           mediaType: MEDIA_TYPE,
           path: relativePath,
         }))
-        .sort((left, right) => left.path.localeCompare(right.path)),
+        .sort((left, right) => compareCodeUnits(left.path, right.path)),
     };
     rendered.set('inventory.json', canonicalJson(inventory));
 
@@ -130,7 +132,7 @@ export async function buildPack(packRoot: string, outputRootInput: string): Prom
           path: relativePath,
           sha256: sha256(content),
         }))
-        .sort((left, right) => left.path.localeCompare(right.path)),
+        .sort((left, right) => compareCodeUnits(left.path, right.path)),
     };
     rendered.set('checksums.json', canonicalJson(checksums));
 
