@@ -2,7 +2,15 @@
 
 ## TL;DR
 
-[`canon-pack-0.1.ddb`](canon-pack-0.1.ddb) is the canonical editable DrawDB diagram for the executable Canon Pack authoring contract `0.1.0`. Open a new **Generic** diagram in DrawDB, choose **File → Import from → JSON**, and select the `.ddb` file. [`canon-pack-0.1.dbml`](canon-pack-0.1.dbml) is a validated portable fallback that does not preserve the arranged layout, notes, colors, or subject areas.
+[`canon-pack-0.1.ddb`](canon-pack-0.1.ddb) and
+[`canon-pack-0.1.drawdb.json`](canon-pack-0.1.drawdb.json) are byte-identical,
+canonical editable DrawDB diagrams for the executable Canon Pack authoring
+contract `0.1.0`. Open a new **Generic** diagram in DrawDB, choose
+**File → Import from → JSON**, and select either file. The explicit JSON export
+is included for tooling and platforms that do not recognize the `.ddb`
+extension. [`canon-pack-0.1.dbml`](canon-pack-0.1.dbml) is a validated portable
+fallback that does not preserve the arranged layout, notes, colors, or subject
+areas.
 
 ## Purpose
 
@@ -23,10 +31,11 @@ It shows:
 1. Open [DrawDB](https://www.drawdb.app/editor).
 2. Create or open a **Generic** diagram.
 3. Select **File → Import from → JSON**.
-4. Select `canon-pack-0.1.ddb`.
+4. Select `canon-pack-0.1.ddb` or `canon-pack-0.1.drawdb.json`.
 5. Confirm the import.
 
-DrawDB requires the open diagram and imported diagram to use the same database mode. The `.ddb` declares `database: generic`.
+DrawDB requires the open diagram and imported diagram to use the same database
+mode. Both full DrawDB artifacts declare `database: generic`.
 
 Alternatively, choose **File → Import from → DBML** and select `canon-pack-0.1.dbml`.
 
@@ -63,7 +72,8 @@ The ERD deliberately excludes future Core database concepts such as imported rel
 
 The committed artifacts were checked against DrawDB upstream commit `bb3fdf0a0b088e1508129bfc5eb508e6dfa5bb01`:
 
-- DrawDB JSON/DDB importer schema: pass;
+- DrawDB JSON and DDB importer schema: pass;
+- JSON and DDB artifacts are byte-identical;
 - relationship table and field targets: pass;
 - Generic database mode: pass; and
 - DrawDB DBML parser: pass.

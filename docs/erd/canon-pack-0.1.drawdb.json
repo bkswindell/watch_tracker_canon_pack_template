@@ -1,0 +1,1552 @@
+{
+  "title": "Watch Tracker — Canon Pack 0.1 Conceptual ERD",
+  "database": "generic",
+  "tables": [
+    {
+      "id": "pack",
+      "name": "PACK",
+      "x": 70,
+      "y": 80,
+      "fields": [
+        {
+          "id": "f1",
+          "name": "id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Immutable Pack identity"
+        },
+        {
+          "id": "f2",
+          "name": "contract_version",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Current executable contract: 0.1.0"
+        },
+        {
+          "id": "f3",
+          "name": "slug",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": true,
+          "notNull": true,
+          "increment": false,
+          "comment": "Mutable human-facing alias"
+        },
+        {
+          "id": "f4",
+          "name": "title",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f5",
+          "name": "scope",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f6",
+          "name": "version",
+          "type": "SEMVER",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f7",
+          "name": "license_id",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f8",
+          "name": "license_url",
+          "type": "URI",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f9",
+          "name": "owner_name",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f10",
+          "name": "owner_repository",
+          "type": "URI",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f11",
+          "name": "copyright_contact",
+          "type": "EMAIL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f12",
+          "name": "security_contact",
+          "type": "EMAIL",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f13",
+          "name": "governance_url",
+          "type": "URI",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f14",
+          "name": "takedown_policy_url",
+          "type": "URI",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f15",
+          "name": "provenance_policy_url",
+          "type": "URI",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f16",
+          "name": "source_policy_summary",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f17",
+          "name": "expressive_content",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Must be prohibited-by-default"
+        },
+        {
+          "id": "f18",
+          "name": "independently_maintained",
+          "type": "BOOLEAN",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f19",
+          "name": "endorsed_by_watch_tracker",
+          "type": "BOOLEAN",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f20",
+          "name": "core_schema_range",
+          "type": "SEMVER_RANGE",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Root Pack metadata. Nested YAML objects are flattened here only for ERD readability.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "maintainer",
+      "name": "PACK_MAINTAINER",
+      "x": 465,
+      "y": 80,
+      "fields": [
+        {
+          "id": "f21",
+          "name": "pack_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → PACK.id"
+        },
+        {
+          "id": "f22",
+          "name": "maintainer_name",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Repeatable pack.owner.maintainers value.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#175e7a",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "source",
+      "name": "SOURCE",
+      "x": 465,
+      "y": 300,
+      "fields": [
+        {
+          "id": "f23",
+          "name": "id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f24",
+          "name": "pack_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Conceptual containment FK → PACK.id"
+        },
+        {
+          "id": "f25",
+          "name": "slug",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f26",
+          "name": "title",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f27",
+          "name": "source_type",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "fictional-primary | official | open-dataset | reference"
+        },
+        {
+          "id": "f28",
+          "name": "citation",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f29",
+          "name": "url",
+          "type": "URI",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f30",
+          "name": "retrieved_at",
+          "type": "DATE",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f31",
+          "name": "license_id",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f32",
+          "name": "license_url",
+          "type": "URI",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Evidence and reuse-context record.",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "name": "uq_source_slug_per_pack",
+          "fields": [
+            "pack_id",
+            "slug"
+          ]
+        }
+      ],
+      "color": "#6d28d9",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "entity",
+      "name": "ENTITY",
+      "x": 850,
+      "y": 80,
+      "fields": [
+        {
+          "id": "f33",
+          "name": "id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Immutable identity shared by Container/Watchable roles"
+        },
+        {
+          "id": "f34",
+          "name": "pack_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Conceptual containment FK → PACK.id"
+        },
+        {
+          "id": "f35",
+          "name": "slug",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f36",
+          "name": "title",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f37",
+          "name": "kind",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "series | season | movie | episode | special | short"
+        }
+      ],
+      "comment": "Logical supertype used to show references cleanly. Contract 0.1 authors Containers and Watchables as separate collections.",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "name": "uq_entity_slug_per_pack",
+          "fields": [
+            "pack_id",
+            "slug"
+          ]
+        }
+      ],
+      "color": "#0f766e",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "container",
+      "name": "CONTAINER",
+      "x": 1230,
+      "y": 80,
+      "fields": [
+        {
+          "id": "f38",
+          "name": "entity_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "PK/FK → ENTITY.id; kind must be series or season"
+        }
+      ],
+      "comment": "Entity role: Series or Season.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#15803d",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "watchable",
+      "name": "WATCHABLE",
+      "x": 1230,
+      "y": 300,
+      "fields": [
+        {
+          "id": "f39",
+          "name": "entity_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "PK/FK → ENTITY.id; kind must be movie/episode/special/short"
+        },
+        {
+          "id": "f40",
+          "name": "summary",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f41",
+          "name": "runtime_minutes",
+          "type": "INTEGER",
+          "default": "",
+          "check": "runtime_minutes > 0",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Entity role: Movie, Episode, Special, or Short.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#15803d",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "release",
+      "name": "FIRST_PUBLIC_RELEASE",
+      "x": 1230,
+      "y": 560,
+      "fields": [
+        {
+          "id": "f42",
+          "name": "watchable_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Exactly one fact per Watchable"
+        },
+        {
+          "id": "f43",
+          "name": "release_date",
+          "type": "DATE",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f44",
+          "name": "precision",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Must be day"
+        },
+        {
+          "id": "f45",
+          "name": "status",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "announced | released"
+        }
+      ],
+      "comment": "One Phase 1 fact, not a regional release-event history.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#be123c",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "external",
+      "name": "EXTERNAL_IDENTIFIER",
+      "x": 1230,
+      "y": 810,
+      "fields": [
+        {
+          "id": "f46",
+          "name": "logical_key",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "ERD-only logical row key; not an authored 0.1 field"
+        },
+        {
+          "id": "f47",
+          "name": "watchable_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → WATCHABLE.entity_id"
+        },
+        {
+          "id": "f48",
+          "name": "namespace",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f49",
+          "name": "value",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Optional nested Watchable identifier. Canonical Watch Tracker identity never derives from this.",
+      "indices": [],
+      "uniqueConstraints": [
+        {
+          "name": "uq_external_id",
+          "fields": [
+            "watchable_id",
+            "namespace",
+            "value"
+          ]
+        }
+      ],
+      "color": "#be123c",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "membership",
+      "name": "MEMBERSHIP",
+      "x": 1640,
+      "y": 80,
+      "fields": [
+        {
+          "id": "f50",
+          "name": "id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f51",
+          "name": "pack_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Conceptual containment FK → PACK.id"
+        },
+        {
+          "id": "f52",
+          "name": "member_entity_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → ENTITY.id; Watchable or Season, never Series"
+        },
+        {
+          "id": "f53",
+          "name": "container_entity_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → CONTAINER.entity_id; role constrains kind"
+        },
+        {
+          "id": "f54",
+          "name": "role",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "primary-series | primary-season | secondary-series"
+        },
+        {
+          "id": "f55",
+          "name": "position",
+          "type": "INTEGER",
+          "default": "",
+          "check": "position > 0",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "First-class placement record. Primary roles occur at most once per member.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#b45309",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "relationship",
+      "name": "RELATIONSHIP",
+      "x": 1640,
+      "y": 430,
+      "fields": [
+        {
+          "id": "f56",
+          "name": "id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        },
+        {
+          "id": "f57",
+          "name": "pack_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "Conceptual containment FK → PACK.id"
+        },
+        {
+          "id": "f58",
+          "name": "prerequisite_entity_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → WATCHABLE.entity_id"
+        },
+        {
+          "id": "f59",
+          "name": "watchable_entity_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → WATCHABLE.entity_id"
+        },
+        {
+          "id": "f60",
+          "name": "relationship_type",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "required | recommended | sequence | optional-connection"
+        },
+        {
+          "id": "f61",
+          "name": "summary",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": ""
+        }
+      ],
+      "comment": "Typed directed Watchable edge. Self/duplicate edges rejected; required+sequence must be acyclic.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#b45309",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "entity_prov",
+      "name": "ENTITY_PROVENANCE",
+      "x": 850,
+      "y": 500,
+      "fields": [
+        {
+          "id": "f62",
+          "name": "entity_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → ENTITY.id"
+        },
+        {
+          "id": "f63",
+          "name": "source_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → SOURCE.id"
+        },
+        {
+          "id": "f64",
+          "name": "method",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "quoted | summarized | inferred | calculated | contributor-defined"
+        },
+        {
+          "id": "f65",
+          "name": "note",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "Required when method = inferred"
+        }
+      ],
+      "comment": "Projection of nested provenance[]; no standalone authored ID in contract 0.1.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#6d28d9",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "release_prov",
+      "name": "FIRST_RELEASE_PROVENANCE",
+      "x": 850,
+      "y": 770,
+      "fields": [
+        {
+          "id": "f66",
+          "name": "watchable_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → FIRST_PUBLIC_RELEASE.watchable_id"
+        },
+        {
+          "id": "f67",
+          "name": "source_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → SOURCE.id"
+        },
+        {
+          "id": "f68",
+          "name": "method",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "quoted | summarized | inferred | calculated | contributor-defined"
+        },
+        {
+          "id": "f69",
+          "name": "note",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "Required when method = inferred"
+        }
+      ],
+      "comment": "Projection of nested provenance[]; no standalone authored ID in contract 0.1.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#6d28d9",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "external_prov",
+      "name": "EXTERNAL_ID_PROVENANCE",
+      "x": 1640,
+      "y": 800,
+      "fields": [
+        {
+          "id": "f70",
+          "name": "external_logical_key",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → EXTERNAL_IDENTIFIER.logical_key"
+        },
+        {
+          "id": "f71",
+          "name": "source_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → SOURCE.id"
+        },
+        {
+          "id": "f72",
+          "name": "method",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "quoted | summarized | inferred | calculated | contributor-defined"
+        },
+        {
+          "id": "f73",
+          "name": "note",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "Required when method = inferred"
+        }
+      ],
+      "comment": "Projection of nested provenance[]; no standalone authored ID in contract 0.1.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#6d28d9",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "membership_prov",
+      "name": "MEMBERSHIP_PROVENANCE",
+      "x": 2030,
+      "y": 80,
+      "fields": [
+        {
+          "id": "f74",
+          "name": "membership_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → MEMBERSHIP.id"
+        },
+        {
+          "id": "f75",
+          "name": "source_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → SOURCE.id"
+        },
+        {
+          "id": "f76",
+          "name": "method",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "quoted | summarized | inferred | calculated | contributor-defined"
+        },
+        {
+          "id": "f77",
+          "name": "note",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "Required when method = inferred"
+        }
+      ],
+      "comment": "Projection of nested provenance[]; no standalone authored ID in contract 0.1.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#6d28d9",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    },
+    {
+      "id": "relationship_prov",
+      "name": "RELATIONSHIP_PROVENANCE",
+      "x": 2030,
+      "y": 430,
+      "fields": [
+        {
+          "id": "f78",
+          "name": "relationship_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → RELATIONSHIP.id"
+        },
+        {
+          "id": "f79",
+          "name": "source_id",
+          "type": "UUIDV7",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "FK → SOURCE.id"
+        },
+        {
+          "id": "f80",
+          "name": "method",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": true,
+          "unique": false,
+          "notNull": true,
+          "increment": false,
+          "comment": "quoted | summarized | inferred | calculated | contributor-defined"
+        },
+        {
+          "id": "f81",
+          "name": "note",
+          "type": "TEXT",
+          "default": "",
+          "check": "",
+          "primary": false,
+          "unique": false,
+          "notNull": false,
+          "increment": false,
+          "comment": "Required when method = inferred"
+        }
+      ],
+      "comment": "Projection of nested provenance[]; no standalone authored ID in contract 0.1.",
+      "indices": [],
+      "uniqueConstraints": [],
+      "color": "#6d28d9",
+      "locked": false,
+      "hidden": false,
+      "collapsed": false
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "name": "maintainer_belongs_to_pack",
+      "startTableId": "maintainer",
+      "startFieldId": "f21",
+      "endTableId": "pack",
+      "endFieldId": "f1",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r2",
+      "name": "source_belongs_to_pack",
+      "startTableId": "source",
+      "startFieldId": "f24",
+      "endTableId": "pack",
+      "endFieldId": "f1",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r3",
+      "name": "entity_belongs_to_pack",
+      "startTableId": "entity",
+      "startFieldId": "f34",
+      "endTableId": "pack",
+      "endFieldId": "f1",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r4",
+      "name": "membership_belongs_to_pack",
+      "startTableId": "membership",
+      "startFieldId": "f51",
+      "endTableId": "pack",
+      "endFieldId": "f1",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r5",
+      "name": "relationship_belongs_to_pack",
+      "startTableId": "relationship",
+      "startFieldId": "f57",
+      "endTableId": "pack",
+      "endFieldId": "f1",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r6",
+      "name": "container_is_entity",
+      "startTableId": "container",
+      "startFieldId": "f38",
+      "endTableId": "entity",
+      "endFieldId": "f33",
+      "cardinality": "one_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r7",
+      "name": "watchable_is_entity",
+      "startTableId": "watchable",
+      "startFieldId": "f39",
+      "endTableId": "entity",
+      "endFieldId": "f33",
+      "cardinality": "one_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r8",
+      "name": "watchable_has_one_first_release",
+      "startTableId": "release",
+      "startFieldId": "f42",
+      "endTableId": "watchable",
+      "endFieldId": "f39",
+      "cardinality": "one_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r9",
+      "name": "watchable_has_external_ids",
+      "startTableId": "external",
+      "startFieldId": "f47",
+      "endTableId": "watchable",
+      "endFieldId": "f39",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r10",
+      "name": "membership_member",
+      "startTableId": "membership",
+      "startFieldId": "f52",
+      "endTableId": "entity",
+      "endFieldId": "f33",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r11",
+      "name": "membership_container",
+      "startTableId": "membership",
+      "startFieldId": "f53",
+      "endTableId": "container",
+      "endFieldId": "f38",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r12",
+      "name": "relationship_prerequisite",
+      "startTableId": "relationship",
+      "startFieldId": "f58",
+      "endTableId": "watchable",
+      "endFieldId": "f39",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r13",
+      "name": "relationship_target",
+      "startTableId": "relationship",
+      "startFieldId": "f59",
+      "endTableId": "watchable",
+      "endFieldId": "f39",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r14",
+      "name": "entity_prov_owner",
+      "startTableId": "entity_prov",
+      "startFieldId": "f62",
+      "endTableId": "entity",
+      "endFieldId": "f33",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r15",
+      "name": "entity_prov_source",
+      "startTableId": "entity_prov",
+      "startFieldId": "f63",
+      "endTableId": "source",
+      "endFieldId": "f23",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r16",
+      "name": "release_prov_owner",
+      "startTableId": "release_prov",
+      "startFieldId": "f66",
+      "endTableId": "release",
+      "endFieldId": "f42",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r17",
+      "name": "release_prov_source",
+      "startTableId": "release_prov",
+      "startFieldId": "f67",
+      "endTableId": "source",
+      "endFieldId": "f23",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r18",
+      "name": "external_prov_owner",
+      "startTableId": "external_prov",
+      "startFieldId": "f70",
+      "endTableId": "external",
+      "endFieldId": "f46",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r19",
+      "name": "external_prov_source",
+      "startTableId": "external_prov",
+      "startFieldId": "f71",
+      "endTableId": "source",
+      "endFieldId": "f23",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r20",
+      "name": "membership_prov_owner",
+      "startTableId": "membership_prov",
+      "startFieldId": "f74",
+      "endTableId": "membership",
+      "endFieldId": "f50",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r21",
+      "name": "membership_prov_source",
+      "startTableId": "membership_prov",
+      "startFieldId": "f75",
+      "endTableId": "source",
+      "endFieldId": "f23",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r22",
+      "name": "relationship_prov_owner",
+      "startTableId": "relationship_prov",
+      "startFieldId": "f78",
+      "endTableId": "relationship",
+      "endFieldId": "f56",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    },
+    {
+      "id": "r23",
+      "name": "relationship_prov_source",
+      "startTableId": "relationship_prov",
+      "startFieldId": "f79",
+      "endTableId": "source",
+      "endFieldId": "f23",
+      "cardinality": "many_to_one",
+      "updateConstraint": "No action",
+      "deleteConstraint": "No action"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "x": 70,
+      "y": 1050,
+      "title": "CURRENT EXECUTABLE CONTRACT 0.1",
+      "content": "Logical ERD projection of YAML authoring records and canonical JSON payloads. PACK is the aggregate root. pack_id columns, ENTITY supertype, explicit provenance joins, and EXTERNAL_IDENTIFIER.logical_key exist to communicate containment/references in an ERD; they are not additional authored 0.1 fields.",
+      "color": "#bbf7d0",
+      "height": 190,
+      "width": 680,
+      "locked": false
+    },
+    {
+      "id": 2,
+      "x": 790,
+      "y": 1050,
+      "title": "SEMANTIC RULES BEYOND GENERIC FKs",
+      "content": "ENTITY.kind: container={series,season}; watchable={movie,episode,special,short}. Membership member: Watchable or Season, never Series. Relationship endpoints: Watchables only and not equal. required+sequence graph is acyclic. Provenance sources must exist in the same Pack. UUIDv7 IDs are immutable; slugs are mutable namespace-unique aliases.",
+      "color": "#fef3c7",
+      "height": 220,
+      "width": 720,
+      "locked": false
+    },
+    {
+      "id": 3,
+      "x": 1540,
+      "y": 1050,
+      "title": "FUTURE CORE DATABASE — NOT SHOWN",
+      "content": "This is not the final PostgreSQL physical schema. Future Core concepts—imports/releases, users, viewing sessions, Watch Focuses, overrides, reconciliation, authentication, and setup state—remain separate. Production Core imports only validated immutable Canon Pack release artifacts; Pack records remain separate from mutable user data.",
+      "color": "#dbeafe",
+      "height": 200,
+      "width": 690,
+      "locked": false
+    }
+  ],
+  "subjectAreas": [
+    {
+      "id": 1,
+      "name": "Pack governance & evidence",
+      "x": 35,
+      "y": 35,
+      "width": 760,
+      "height": 980,
+      "color": "#175e7a",
+      "locked": false
+    },
+    {
+      "id": 2,
+      "name": "Canon entities & facts",
+      "x": 810,
+      "y": 35,
+      "width": 780,
+      "height": 980,
+      "color": "#15803d",
+      "locked": false
+    },
+    {
+      "id": 3,
+      "name": "Graph records & provenance",
+      "x": 1600,
+      "y": 35,
+      "width": 720,
+      "height": 980,
+      "color": "#b45309",
+      "locked": false
+    }
+  ],
+  "types": [],
+  "enums": []
+}
