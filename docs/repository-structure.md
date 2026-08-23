@@ -24,6 +24,7 @@ The repository is both a reusable template and a valid fake Canon Pack. Editable
 ├── examples/
 │   └── lantern-vale-0.1.0/      Generated importable artifact
 ├── docs/
+│   └── erd/                     Generic DrawDB conceptual model
 ├── package.json
 ├── package-lock.json
 └── tsconfig.json
@@ -37,6 +38,8 @@ The repository is both a reusable template and a valid fake Canon Pack. Editable
 - `scripts/` only translate CLI arguments and exit status into tooling calls.
 - `tests/fixtures/invalid/` contains focused overlays applied to temporary copies of the fake Pack; it does not duplicate the complete source tree.
 - `examples/lantern-vale-0.1.0/` is generated, deterministic release evidence and the first Core importer fixture.
+- `docs/erd/` contains the editable Generic DrawDB conceptual ERD and a validated DBML fallback; it documents the contract but does not define a Core physical database schema.
 - `dist/`, `node_modules/`, coverage, and logs are ignored and never hand-authored.
 
-See [Canon Pack contract 0.1](canon-pack-contract-0.1.md) for record and artifact semantics.
+See [Canon Pack contract 0.1](canon-pack-contract-0.1.md) for record and artifact semantics and
+[Canon Pack 0.1 ERD](erd/README.md) for the logical relationship view.
