@@ -35,7 +35,7 @@ function releasePayloads(pack: AuthoringPack): Map<string, JsonValue> {
   return new Map<string, JsonValue>([
     ['manifest.json', {
       checksumAlgorithm: 'sha256',
-      contractVersion: '0.1.0',
+      contractVersion: '0.2.0',
       controlFiles: {
         checksums: 'checksums.json',
         compatibility: 'compatibility.json',
@@ -49,11 +49,12 @@ function releasePayloads(pack: AuthoringPack): Map<string, JsonValue> {
     ['compatibility.json', {
       authoringContract: pack.contractVersion,
       coreSchema: pack.pack.compatibility.coreSchema,
-      releaseContract: '0.1.0',
+      releaseContract: '0.2.0',
     }],
     ['data/pack.json', pack.pack as unknown as JsonValue],
     ['data/sources.json', sortedById(pack.sources) as unknown as JsonValue],
     ['data/containers.json', sortedById(pack.containers).map(entity) as unknown as JsonValue],
+    ['data/watchable-types.json', sortedById(pack.watchableTypes).map(entity) as unknown as JsonValue],
     ['data/watchables.json', sortedById(pack.watchables).map(entity) as unknown as JsonValue],
     ['data/memberships.json', sortedById(pack.memberships) as unknown as JsonValue],
     ['data/relationships.json', sortedById(pack.relationships) as unknown as JsonValue],

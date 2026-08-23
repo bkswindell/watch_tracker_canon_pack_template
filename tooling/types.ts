@@ -53,9 +53,17 @@ export interface ContainerRecord {
   provenance: Provenance[];
 }
 
+export interface WatchableTypeRecord {
+  id: UUIDv7;
+  code: string;
+  label: string;
+  displayWeight: number;
+  provenance: Provenance[];
+}
+
 export interface WatchableRecord {
   id: UUIDv7;
-  kind: 'movie' | 'episode' | 'special' | 'short';
+  watchableTypeId: UUIDv7;
   slug: string;
   title: string;
   summary: string;
@@ -93,10 +101,11 @@ export interface RelationshipRecord {
 }
 
 export interface AuthoringPack {
-  contractVersion: '0.1.0';
+  contractVersion: '0.2.0';
   pack: PackRecord;
   sources: SourceRecord[];
   containers: ContainerRecord[];
+  watchableTypes: WatchableTypeRecord[];
   watchables: WatchableRecord[];
   memberships: MembershipRecord[];
   relationships: RelationshipRecord[];

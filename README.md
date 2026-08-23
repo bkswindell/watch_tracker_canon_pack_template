@@ -4,13 +4,13 @@ A starter repository for authoring, validating, and releasing source-governed Ca
 
 ## TL;DR
 
-Canon Pack contract `0.1.0` is executable. This repository is itself a valid, completely fictional Pack named **Lantern Vale Stories**. Install dependencies, validate the editable YAML, build canonical JSON, and verify the release independently:
+Canon Pack contract `0.2.0` is executable. This repository is itself a valid, completely fictional Pack named **Lantern Vale Stories**. Install dependencies, validate the editable YAML, build canonical JSON, and verify the release independently:
 
 ```bash
 npm ci
 npm run validate
 npm run build
-npm run verify-release -- dist/lantern-vale-0.1.0
+npm run verify-release -- dist/lantern-vale-0.2.0
 npm test
 ```
 
@@ -18,7 +18,7 @@ Production Tracker instances consume only validated, versioned release artifacts
 
 ## What a Canon Pack is
 
-A Canon Pack is an independently owned, versioned definition of one franchise or canon. Contract `0.1.0` describes Movies, Episodes, Specials, Shorts, Series, Seasons, memberships, viewing relationships, release facts, external identifiers, and provenance without changing the franchise-independent Core Tracker.
+A Canon Pack is an independently owned, versioned definition of one franchise or canon. Contract `0.2.0` describes declarative Watchable Types, Series, Seasons, Watchables, memberships, viewing relationships, release facts, external identifiers, and provenance without changing the franchise-independent Core Tracker. Movie, Episode, Special, and Short are built-in Type records; Packs may add custom Types without changing Core.
 
 The contract deliberately implements one narrow importable seam. Watch Guides, custom presentation, aliases, merges, splits, tombstones, and richer date precision remain future contract work.
 
@@ -33,7 +33,7 @@ The contract deliberately implements one narrow importable seam. Watch Guides, c
 - Independent artifact verification that rejects changed, missing, unlisted, noncanonical, symlinked, or special files.
 - Valid fake source, invalid overlay fixtures, and a committed importable fake release artifact.
 
-See [Canon Pack contract 0.1](docs/canon-pack-contract-0.1.md) and the
+See [Canon Pack contract 0.2](docs/canon-pack-contract-0.2.md) and the
 [Generic DrawDB ERD](docs/erd/README.md).
 
 ## Pack ownership and licensing

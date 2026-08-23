@@ -9,6 +9,7 @@ interface IdentifiedRecord {
   slug?: string;
 }
 
+const BUILT_IN_WATCHABLE_TYPES = ['movie', 'episode', 'special', 'short'] as const;
 const SEMVER_PATTERN = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-((?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/;
 const CORE_VERSION = '(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)';
 const CORE_RANGE_PATTERN = new RegExp(`^>=(${CORE_VERSION}) <(${CORE_VERSION})$`);
@@ -57,6 +58,7 @@ function validateIdentities(pack: AuthoringPack, issues: ValidationIssue[]): voi
     ['pack', [pack.pack]],
     ['sources', pack.sources],
     ['containers', pack.containers],
+    ['watchableTypes', pack.watchableTypes],
     ['watchables', pack.watchables],
     ['memberships', pack.memberships],
     ['relationships', pack.relationships],
@@ -116,6 +118,9 @@ function provenanceEntries(pack: AuthoringPack): Array<[string, Provenance[]]> {
   pack.containers.forEach((record, index) => {
     entries.push([`/containers/${index}/provenance`, record.provenance]);
   });
+  pack.watchableTypes.forEach((record, index) => {
+    entries.push([`/watchableTypes/${index}/provenance`, record.provenance]);
+  });
   pack.watchables.forEach((record, index) => {
     entries.push([`/watchables/${index}/provenance`, record.provenance]);
     entries.push([
@@ -160,6 +165,44 @@ function validateProvenance(pack: AuthoringPack, issues: ValidationIssue[]): voi
       }
     });
   }
+}
+
+function validateWatchableTypes(pack: AuthoringPack, issues: ValidationIssue[]): void {
+  const typesById = new Set(pack.watchableTypes.map((record) => record.id));
+  const codes = new Map<string, string>();
+  pack.watchableTypes.forEach((record, index) => {
+    const previous = codes.get(record.code);
+    if (previous) {
+      addIssue(
+        issues,
+        'watchable-type.duplicate-code',
+        `/watchableTypes/${index}/code`,
+        `Watchable Type code ${record.code} is already used at ${previous}`,
+      );
+    } else {
+      codes.set(record.code, `/watchableTypes/${index}/code`);
+    }
+  });
+  for (const code of BUILT_IN_WATCHABLE_TYPES) {
+    if (!codes.has(code)) {
+      addIssue(
+        issues,
+        'watchable-type.missing-built-in',
+        '/watchableTypes',
+        `Required built-in Watchable Type ${code} is missing`,
+      );
+    }
+  }
+  pack.watchables.forEach((record, index) => {
+    if (!typesById.has(record.watchableTypeId)) {
+      addIssue(
+        issues,
+        'watchable-type.missing-reference',
+        `/watchables/${index}/watchableTypeId`,
+        `Watchable Type ${record.watchableTypeId} does not exist`,
+      );
+    }
+  });
 }
 
 function validateMemberships(pack: AuthoringPack, issues: ValidationIssue[]): void {
@@ -316,6 +359,7 @@ export function validatePackSemantics(pack: AuthoringPack): ValidationIssue[] {
   validatePackMetadata(pack, issues);
   validateIdentities(pack, issues);
   validateProvenance(pack, issues);
+  validateWatchableTypes(pack, issues);
   validateMemberships(pack, issues);
   validateRelationships(pack, issues);
   validateExternalIdentifiers(pack, issues);

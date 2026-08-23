@@ -20,6 +20,7 @@ const expectedFiles = [
   'data/pack.json',
   'data/relationships.json',
   'data/sources.json',
+  'data/watchable-types.json',
   'data/watchables.json',
   'inventory.json',
   'manifest.json',
@@ -85,14 +86,14 @@ test('buildPack produces byte-identical independently verifiable releases', asyn
   const firstArtifact = await buildPack(validPack, firstOutput);
   const secondArtifact = await buildPack(validPack, secondOutput);
 
-  assert.equal(path.basename(firstArtifact), 'lantern-vale-0.1.0');
+  assert.equal(path.basename(firstArtifact), 'lantern-vale-0.2.0');
   assert.deepEqual(await regularFiles(firstArtifact), expectedFiles);
   assert.deepEqual(await artifactBytes(firstArtifact), await artifactBytes(secondArtifact));
 
   const verification = await verifyRelease(firstArtifact);
   assert.equal(verification.ok, true, verification.ok ? undefined : JSON.stringify(verification.issues));
   if (verification.ok) {
-    assert.equal(verification.files.size, 10);
+    assert.equal(verification.files.size, 11);
     assert.deepEqual(
       verification.files.get('manifest.json'),
       await readFile(path.join(firstArtifact, 'manifest.json')),
@@ -100,7 +101,7 @@ test('buildPack produces byte-identical independently verifiable releases', asyn
   }
 
   const manifest = JSON.parse(await readFile(path.join(firstArtifact, 'manifest.json'), 'utf8')) as Record<string, unknown>;
-  assert.equal(manifest.contractVersion, '0.1.0');
+  assert.equal(manifest.contractVersion, '0.2.0');
   assert.equal(Object.hasOwn(manifest, 'builtAt'), false);
 
   const watchables = JSON.parse(await readFile(path.join(firstArtifact, 'data/watchables.json'), 'utf8')) as Array<Record<string, unknown>>;
@@ -181,7 +182,7 @@ test('verifyRelease rejects symlinked roots and payload replacements', async (t)
 
 test('buildPack never replaces an existing destination', async (t) => {
   const output = await tempDirectory(t);
-  const destination = path.join(output, 'lantern-vale-0.1.0');
+  const destination = path.join(output, 'lantern-vale-0.2.0');
   await mkdir(destination);
   await writeFile(path.join(destination, 'marker.txt'), 'preserve');
   await assert.rejects(buildPack(validPack, output), /already exists/);
@@ -190,13 +191,13 @@ test('buildPack never replaces an existing destination', async (t) => {
 
 test('buildPack rejects destination entry replacement during construction', async (t) => {
   const output = await tempDirectory(t);
-  const destination = path.join(output, 'lantern-vale-0.1.0');
+  const destination = path.join(output, 'lantern-vale-0.2.0');
   const moved = path.join(output, 'moved-artifact');
   const controller = new AbortController();
   const events = watch(output, { signal: controller.signal });
   const replacement = (async () => {
     for await (const event of events) {
-      if (event.filename !== 'lantern-vale-0.1.0') continue;
+      if (event.filename !== 'lantern-vale-0.2.0') continue;
       try {
         await rename(destination, moved);
         await mkdir(destination);
@@ -237,7 +238,7 @@ test('buildPack fails if the output-root pathname is replaced', async (t) => {
   await mkdir(attacker);
 
   const build = buildPack(validPack, output);
-  const destination = path.join(output, 'lantern-vale-0.1.0');
+  const destination = path.join(output, 'lantern-vale-0.2.0');
   for (let attempt = 0; attempt < 1000; attempt += 1) {
     try {
       await access(destination);
@@ -252,7 +253,7 @@ test('buildPack fails if the output-root pathname is replaced', async (t) => {
 
   await assert.rejects(build, /Output directory identity changed|symbolic link|ELOOP/);
   assert.deepEqual(await readdir(attacker), []);
-  const movedArtifact = path.join(moved, 'lantern-vale-0.1.0');
+  const movedArtifact = path.join(moved, 'lantern-vale-0.2.0');
   const verification = await verifyRelease(movedArtifact);
   assert.equal(verification.ok, true, verification.ok ? undefined : JSON.stringify(verification.issues));
 });

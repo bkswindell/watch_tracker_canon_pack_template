@@ -1,15 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://watch-tracker.example/schemas/canon-pack-authoring-0.1.0.json",
-  "title": "Watch Tracker Canon Pack Authoring Contract 0.1",
+  "$id": "https://watch-tracker.example/schemas/canon-pack-authoring-0.2.0.json",
+  "title": "Watch Tracker Canon Pack Authoring Contract 0.2",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contractVersion", "pack", "sources", "containers", "watchables", "memberships", "relationships"],
+  "required": ["contractVersion", "pack", "sources", "containers", "watchableTypes", "watchables", "memberships", "relationships"],
   "properties": {
-    "contractVersion": { "const": "0.1.0" },
+    "contractVersion": { "const": "0.2.0" },
     "pack": { "$ref": "#/$defs/pack" },
     "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
     "containers": { "type": "array", "items": { "$ref": "#/$defs/container" } },
+    "watchableTypes": { "type": "array", "items": { "$ref": "#/$defs/watchableType" } },
     "watchables": { "type": "array", "items": { "$ref": "#/$defs/watchable" } },
     "memberships": { "type": "array", "items": { "$ref": "#/$defs/membership" } },
     "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } }
@@ -139,6 +140,18 @@
         "provenance": { "$ref": "#/$defs/provenance" }
       }
     },
+    "watchableType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "code", "label", "displayWeight", "provenance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidv7" },
+        "code": { "$ref": "#/$defs/slug" },
+        "label": { "type": "string", "minLength": 1 },
+        "displayWeight": { "type": "integer", "minimum": 0 },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
     "releaseFact": {
       "type": "object",
       "additionalProperties": false,
@@ -163,10 +176,10 @@
     "watchable": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "kind", "slug", "title", "summary", "runtimeMinutes", "firstPublicRelease", "provenance"],
+      "required": ["id", "watchableTypeId", "slug", "title", "summary", "runtimeMinutes", "firstPublicRelease", "provenance"],
       "properties": {
         "id": { "$ref": "#/$defs/uuidv7" },
-        "kind": { "enum": ["movie", "episode", "special", "short"] },
+        "watchableTypeId": { "$ref": "#/$defs/uuidv7" },
         "slug": { "$ref": "#/$defs/slug" },
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
