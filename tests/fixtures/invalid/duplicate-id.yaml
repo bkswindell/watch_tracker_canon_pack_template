@@ -1,0 +1,16 @@
+id: 01954123-0000-7000-8000-000000000202
+kind: episode
+slug: duplicate-echo-line
+title: Duplicate Echo Line
+summary: This invalid overlay deliberately reuses another Watchable ID.
+runtimeMinutes: 46
+firstPublicRelease:
+  date: 2024-02-09
+  precision: day
+  status: released
+  provenance:
+    - sourceId: 01954123-0000-7000-8000-000000000002
+      method: contributor-defined
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined

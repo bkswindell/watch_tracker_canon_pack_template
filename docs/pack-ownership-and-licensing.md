@@ -12,6 +12,8 @@ Every Canon Pack is an independent repository and project. Before real authoring
 - source and provenance policy; and
 - whether Watch Tracker endorsement exists, which defaults to false.
 
+Contract `0.1.0` requires these declarations in `src/pack.yaml`, including governance, takedown, and provenance-policy URLs plus explicit `independentlyMaintained: true` and `endorsedByWatchTracker: false` values.
+
 The Core Tracker and Canon Pack Template do not acquire ownership of a Pack created from this repository.
 
 ## Choosing a license

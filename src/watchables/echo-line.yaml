@@ -1,0 +1,16 @@
+id: 01954123-0000-7000-8000-000000000203
+kind: episode
+slug: the-echo-line
+title: The Echo Line
+summary: The keepers follow the returning signal beyond the mapped ridge.
+runtimeMinutes: 46
+firstPublicRelease:
+  date: 2024-02-09
+  precision: day
+  status: released
+  provenance:
+    - sourceId: 01954123-0000-7000-8000-000000000002
+      method: contributor-defined
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined

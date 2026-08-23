@@ -1,0 +1,22 @@
+id: 01954123-0000-7000-8000-000000000201
+kind: movie
+slug: lantern-vale-first-light
+title: "Lantern Vale: First Light"
+summary: A survey team restores an old beacon before the valley's longest night.
+runtimeMinutes: 104
+firstPublicRelease:
+  date: 2024-01-12
+  precision: day
+  status: released
+  provenance:
+    - sourceId: 01954123-0000-7000-8000-000000000002
+      method: contributor-defined
+externalIdentifiers:
+  - namespace: example-catalog
+    value: LV-MOV-001
+    provenance:
+      - sourceId: 01954123-0000-7000-8000-000000000002
+        method: contributor-defined
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined

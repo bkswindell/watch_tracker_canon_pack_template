@@ -2,17 +2,38 @@
 
 A starter repository for authoring, validating, and releasing source-governed Canon Packs for [Watch Tracker](https://github.com/bkswindell/watch_tracker).
 
+## TL;DR
+
+Canon Pack contract `0.1.0` is executable. This repository is itself a valid, completely fictional Pack named **Lantern Vale Stories**. Install dependencies, validate the editable YAML, build canonical JSON, and verify the release independently:
+
+```bash
+npm ci
+npm run validate
+npm run build
+npm run verify-release -- dist/lantern-vale-0.1.0
+npm test
+```
+
+Production Tracker instances consume only validated, versioned release artifacts. They do not import editable YAML, execute Pack code, or follow moving branches.
+
 ## What a Canon Pack is
 
-A Canon Pack is an independently owned, versioned definition of one franchise or canon. It can describe Movies, Episodes, Specials, Shorts, Series, Seasons, viewing prerequisites, Watch Guides, provenance, and presentation metadata without changing the franchise-independent Core Tracker.
+A Canon Pack is an independently owned, versioned definition of one franchise or canon. Contract `0.1.0` describes Movies, Episodes, Specials, Shorts, Series, Seasons, memberships, viewing relationships, release facts, external identifiers, and provenance without changing the franchise-independent Core Tracker.
 
-A production Tracker instance consumes a compiled, validated, versioned release artifact. It does not import editable source files, execute Pack code, or follow a moving branch.
+The contract deliberately implements one narrow importable seam. Watch Guides, custom presentation, aliases, merges, splits, tombstones, and richer date precision remain future contract work.
 
-## Project status
+## Current implementation
 
-This repository is in its foundation stage. The first implementation milestone will define Canon Pack contract `0.1`, add a small fake Pack, and implement deterministic validation and compilation. The fake example will demonstrate the format without using a real franchise or protected media.
+- Closed JSON Schema for editable authoring records.
+- UUIDv7 Pack, source, entity, membership, and relationship identities.
+- Field-appropriate provenance references.
+- Cross-record identity, membership, provenance, endpoint, and graph validation.
+- Deterministic canonical JSON compilation.
+- Acyclic SHA-256 inventory and checksum controls.
+- Independent artifact verification that rejects changed, missing, unlisted, noncanonical, symlinked, or special files.
+- Valid fake source, invalid overlay fixtures, and a committed importable fake release artifact.
 
-The planned repository locations are documented now; executable schemas and commands will be added only as the contract is exercised.
+See [Canon Pack contract 0.1](docs/canon-pack-contract-0.1.md).
 
 ## Pack ownership and licensing
 
@@ -24,49 +45,54 @@ For unofficial, community-maintained franchise Packs, **CC BY-NC-SA 4.0** is the
 
 See [Pack ownership and licensing](docs/pack-ownership-and-licensing.md).
 
-## Planned authoring flow
+## Authoring flow
 
-1. Name the Pack Owner, scope, license, contacts, and source policy.
-2. Research with source provenance and explicit uncertainty.
-3. Allocate immutable UUIDv7 Pack and entity identities.
-4. Author reviewable structured source records.
-5. Validate schemas, identities, references, provenance, and graph rules.
-6. Review conflicts and consequential editorial decisions.
-7. Compile deterministic canonical JSON.
-8. Publish only an approved, versioned release artifact.
+1. Name the Pack Owner, scope, license, contacts, and source policy in `src/pack.yaml`.
+2. Replace the fictional records under `src/` with reviewable Pack records.
+3. Allocate immutable UUIDv7 identities; never derive them from titles, slugs, filenames, types, or external IDs.
+4. Add explicit provenance to each governed claim.
+5. Run `npm run validate` and review every failure.
+6. Run `npm run build`; the compiler creates canonical JSON under `dist/<slug>-<version>/`.
+7. Run `npm run verify-release -- <artifact-directory>` independently.
+8. Publish only a reviewed, immutable, versioned artifact.
 
-AI may assist with research and authoring, but cannot approve its own canon, identity, relationship, spoiler, provenance, or release decisions.
+AI may assist with research and authoring, but cannot approve its own canon, identity, relationship, spoiler, provenance, rights, or release decisions. Technical validation is not legal certification.
 
-## Planned structure
+## Repository structure
 
 ```text
-docs/       Pack ownership, authoring, policy, and format guidance
-schemas/    Versioned authoring and release contracts
-src/        Editable Pack source records
-examples/   Fake valid and invalid examples
+canon-pack.config.yaml  Contract selection and editable source location
+src/                    Editable fictional YAML Pack records
+schemas/                Authoring and release-control JSON Schemas
+tooling/                Reusable loader, validator, compiler, and verifier
+scripts/                Thin command-line entry points
+tests/                  Behavior tests and invalid overlay fixtures
+examples/               Independently verifiable compiled fake artifact
+docs/                   Contract, ownership, and repository guidance
 ```
 
-See [Repository structure](docs/repository-structure.md). Directories contain explanatory READMEs until executable contract files are introduced.
+See [Repository structure](docs/repository-structure.md).
 
 ## Stable identity
 
-Every Pack and durable entity will use an immutable UUIDv7 allocated by the standard tooling. A globally unambiguous entity reference has this form:
+Every Pack and durable record uses an immutable UUIDv7. A globally unambiguous entity reference has this form:
 
 ```text
 urn:watch-tracker:canon-pack:<pack-uuid>:entity:<entity-uuid>
 ```
 
-Titles, slugs, filenames, array positions, entity types, and external provider identifiers never become Pack identity.
+The compiler generates entity URNs. Authors do not maintain them. Titles, slugs, filenames, array positions, entity types, and external provider identifiers never become Pack identity.
+
+## Requirements
+
+- Node.js 22 or later.
+- npm lockfile installation with `npm ci`.
+- Linux or a compatible host exposing `/proc/self/fd` or `/dev/fd` for descriptor-anchored, no-follow filesystem access. The canonical Docker/Linux environment satisfies this requirement.
+- No runtime service or database is required for Pack authoring.
 
 ## Contributing
 
-Before contributing to this Template, read:
-
-- [Contributing](CONTRIBUTING.md)
-- [Governance](GOVERNANCE.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Security Policy](SECURITY.md)
-- [Copyright Policy](COPYRIGHT_POLICY.md)
+Before contributing, read [Contributing](CONTRIBUTING.md), [Governance](GOVERNANCE.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Security Policy](SECURITY.md), and [Copyright Policy](COPYRIGHT_POLICY.md).
 
 All commits must include a Developer Certificate of Origin sign-off.
 

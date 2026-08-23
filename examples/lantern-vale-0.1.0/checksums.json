@@ -1,0 +1,41 @@
+{
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "compatibility.json",
+      "sha256": "d0f30ff2336adafe099188d4f18fc74d00935a1ca3122dfa6aedc9948e59c5da"
+    },
+    {
+      "path": "data/containers.json",
+      "sha256": "1183e3e203978669d295bee811a254c171070da41a97fc272415e3cd1207da40"
+    },
+    {
+      "path": "data/memberships.json",
+      "sha256": "cc779c517f7fcf3fe4b31e5ced87027be946b1f403d1a45c51bb003b8fd145ad"
+    },
+    {
+      "path": "data/pack.json",
+      "sha256": "441313812db9687d1a19e6077bdbfef573f36076ae9d1e96406c9d29cf66f96e"
+    },
+    {
+      "path": "data/relationships.json",
+      "sha256": "891eba9915eba13c5ac0df846b4a81a58b87e85cc787d6a2e2b1103b600b82f9"
+    },
+    {
+      "path": "data/sources.json",
+      "sha256": "2cd874af1de27a4bbc417e87bd4c837c3c3e3419c5bbbede9d1b0ea3b9b55f1f"
+    },
+    {
+      "path": "data/watchables.json",
+      "sha256": "68f0813fd2e9a8df765e268b416e22533a0b94e5a4ff80f9d4f5a3662080802f"
+    },
+    {
+      "path": "inventory.json",
+      "sha256": "7f8ce00384ef30f3b641fc44f5c617c81ab68910cbda3603aa202b6639fee365"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "0df23cbd7a077f0a36492cbd4e76371a1f76ffe9ae123f591087c962d49159da"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+id: 01954123-0000-7000-8000-000000000202
+kind: episode
+slug: the-quiet-beacon
+title: The Quiet Beacon
+summary: A junior keeper discovers that a silent tower is still sending a signal.
+runtimeMinutes: 44
+firstPublicRelease:
+  date: 2024-02-02
+  precision: day
+  status: released
+  provenance:
+    - sourceId: 01954123-0000-7000-8000-000000000002
+      method: contributor-defined
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined

@@ -1,0 +1,8 @@
+id: 01954123-0000-7000-8000-000000000401
+type: sequence
+prerequisiteId: 01954123-0000-7000-8000-000000000202
+watchableId: 01954123-0000-7000-8000-000000000203
+summary: The Quiet Beacon precedes The Echo Line in the episode sequence.
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined
