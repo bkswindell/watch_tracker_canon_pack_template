@@ -11,7 +11,7 @@
         {
           "id": "f1",
           "name": "id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -71,14 +71,15 @@
         {
           "id": "f6",
           "name": "version",
-          "type": "SEMVER",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 64
         },
         {
           "id": "f7",
@@ -95,14 +96,15 @@
         {
           "id": "f8",
           "name": "license_url",
-          "type": "URI",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 2048
         },
         {
           "id": "f9",
@@ -119,74 +121,80 @@
         {
           "id": "f10",
           "name": "owner_repository",
-          "type": "URI",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 2048
         },
         {
           "id": "f11",
           "name": "copyright_contact",
-          "type": "EMAIL",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 320
         },
         {
           "id": "f12",
           "name": "security_contact",
-          "type": "EMAIL",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 320
         },
         {
           "id": "f13",
           "name": "governance_url",
-          "type": "URI",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 2048
         },
         {
           "id": "f14",
           "name": "takedown_policy_url",
-          "type": "URI",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 2048
         },
         {
           "id": "f15",
           "name": "provenance_policy_url",
-          "type": "URI",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 2048
         },
         {
           "id": "f16",
@@ -239,14 +247,15 @@
         {
           "id": "f20",
           "name": "core_schema_range",
-          "type": "SEMVER_RANGE",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 128
         }
       ],
       "comment": "Root Pack metadata. Nested YAML objects are flattened here only for ERD readability.",
@@ -266,7 +275,7 @@
         {
           "id": "f21",
           "name": "pack_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -305,7 +314,7 @@
         {
           "id": "f23",
           "name": "id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -317,7 +326,7 @@
         {
           "id": "f24",
           "name": "pack_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -377,14 +386,15 @@
         {
           "id": "f29",
           "name": "url",
-          "type": "URI",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 2048
         },
         {
           "id": "f30",
@@ -413,14 +423,15 @@
         {
           "id": "f32",
           "name": "license_url",
-          "type": "URI",
+          "type": "VARCHAR",
           "default": "",
           "check": "",
           "primary": false,
           "unique": false,
           "notNull": true,
           "increment": false,
-          "comment": ""
+          "comment": "",
+          "size": 2048
         }
       ],
       "comment": "Evidence and reuse-context record.",
@@ -448,7 +459,7 @@
         {
           "id": "f33",
           "name": "id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -460,7 +471,7 @@
         {
           "id": "f34",
           "name": "pack_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -531,7 +542,7 @@
         {
           "id": "f38",
           "name": "entity_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -558,7 +569,7 @@
         {
           "id": "f39",
           "name": "entity_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -582,7 +593,7 @@
         {
           "id": "f41",
           "name": "runtime_minutes",
-          "type": "INTEGER",
+          "type": "INT",
           "default": "",
           "check": "runtime_minutes > 0",
           "primary": false,
@@ -609,7 +620,7 @@
         {
           "id": "f42",
           "name": "watchable_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -684,7 +695,7 @@
         {
           "id": "f47",
           "name": "watchable_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -744,7 +755,7 @@
         {
           "id": "f50",
           "name": "id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -756,7 +767,7 @@
         {
           "id": "f51",
           "name": "pack_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -768,7 +779,7 @@
         {
           "id": "f52",
           "name": "member_entity_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -780,7 +791,7 @@
         {
           "id": "f53",
           "name": "container_entity_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -804,7 +815,7 @@
         {
           "id": "f55",
           "name": "position",
-          "type": "INTEGER",
+          "type": "INT",
           "default": "",
           "check": "position > 0",
           "primary": false,
@@ -831,7 +842,7 @@
         {
           "id": "f56",
           "name": "id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -843,7 +854,7 @@
         {
           "id": "f57",
           "name": "pack_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -855,7 +866,7 @@
         {
           "id": "f58",
           "name": "prerequisite_entity_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -867,7 +878,7 @@
         {
           "id": "f59",
           "name": "watchable_entity_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": false,
@@ -918,7 +929,7 @@
         {
           "id": "f62",
           "name": "entity_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -930,7 +941,7 @@
         {
           "id": "f63",
           "name": "source_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -981,7 +992,7 @@
         {
           "id": "f66",
           "name": "watchable_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -993,7 +1004,7 @@
         {
           "id": "f67",
           "name": "source_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -1056,7 +1067,7 @@
         {
           "id": "f71",
           "name": "source_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -1107,7 +1118,7 @@
         {
           "id": "f74",
           "name": "membership_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -1119,7 +1130,7 @@
         {
           "id": "f75",
           "name": "source_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -1170,7 +1181,7 @@
         {
           "id": "f78",
           "name": "relationship_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -1182,7 +1193,7 @@
         {
           "id": "f79",
           "name": "source_id",
-          "type": "UUIDV7",
+          "type": "UUID",
           "default": "",
           "check": "",
           "primary": true,
@@ -1235,7 +1246,13 @@
       "endFieldId": "f1",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f21",
+          "endFieldId": "f1"
+        }
+      ]
     },
     {
       "id": "r2",
@@ -1246,7 +1263,13 @@
       "endFieldId": "f1",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f24",
+          "endFieldId": "f1"
+        }
+      ]
     },
     {
       "id": "r3",
@@ -1257,7 +1280,13 @@
       "endFieldId": "f1",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f34",
+          "endFieldId": "f1"
+        }
+      ]
     },
     {
       "id": "r4",
@@ -1268,7 +1297,13 @@
       "endFieldId": "f1",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f51",
+          "endFieldId": "f1"
+        }
+      ]
     },
     {
       "id": "r5",
@@ -1279,7 +1314,13 @@
       "endFieldId": "f1",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f57",
+          "endFieldId": "f1"
+        }
+      ]
     },
     {
       "id": "r6",
@@ -1290,7 +1331,13 @@
       "endFieldId": "f33",
       "cardinality": "one_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f38",
+          "endFieldId": "f33"
+        }
+      ]
     },
     {
       "id": "r7",
@@ -1301,7 +1348,13 @@
       "endFieldId": "f33",
       "cardinality": "one_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f39",
+          "endFieldId": "f33"
+        }
+      ]
     },
     {
       "id": "r8",
@@ -1312,7 +1365,13 @@
       "endFieldId": "f39",
       "cardinality": "one_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f42",
+          "endFieldId": "f39"
+        }
+      ]
     },
     {
       "id": "r9",
@@ -1323,7 +1382,13 @@
       "endFieldId": "f39",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f47",
+          "endFieldId": "f39"
+        }
+      ]
     },
     {
       "id": "r10",
@@ -1334,7 +1399,13 @@
       "endFieldId": "f33",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f52",
+          "endFieldId": "f33"
+        }
+      ]
     },
     {
       "id": "r11",
@@ -1345,7 +1416,13 @@
       "endFieldId": "f38",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f53",
+          "endFieldId": "f38"
+        }
+      ]
     },
     {
       "id": "r12",
@@ -1356,7 +1433,13 @@
       "endFieldId": "f39",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f58",
+          "endFieldId": "f39"
+        }
+      ]
     },
     {
       "id": "r13",
@@ -1367,7 +1450,13 @@
       "endFieldId": "f39",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f59",
+          "endFieldId": "f39"
+        }
+      ]
     },
     {
       "id": "r14",
@@ -1378,7 +1467,13 @@
       "endFieldId": "f33",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f62",
+          "endFieldId": "f33"
+        }
+      ]
     },
     {
       "id": "r15",
@@ -1389,7 +1484,13 @@
       "endFieldId": "f23",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f63",
+          "endFieldId": "f23"
+        }
+      ]
     },
     {
       "id": "r16",
@@ -1400,7 +1501,13 @@
       "endFieldId": "f42",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f66",
+          "endFieldId": "f42"
+        }
+      ]
     },
     {
       "id": "r17",
@@ -1411,7 +1518,13 @@
       "endFieldId": "f23",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f67",
+          "endFieldId": "f23"
+        }
+      ]
     },
     {
       "id": "r18",
@@ -1422,7 +1535,13 @@
       "endFieldId": "f46",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f70",
+          "endFieldId": "f46"
+        }
+      ]
     },
     {
       "id": "r19",
@@ -1433,7 +1552,13 @@
       "endFieldId": "f23",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f71",
+          "endFieldId": "f23"
+        }
+      ]
     },
     {
       "id": "r20",
@@ -1444,7 +1569,13 @@
       "endFieldId": "f50",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f74",
+          "endFieldId": "f50"
+        }
+      ]
     },
     {
       "id": "r21",
@@ -1455,7 +1586,13 @@
       "endFieldId": "f23",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f75",
+          "endFieldId": "f23"
+        }
+      ]
     },
     {
       "id": "r22",
@@ -1466,7 +1603,13 @@
       "endFieldId": "f56",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f78",
+          "endFieldId": "f56"
+        }
+      ]
     },
     {
       "id": "r23",
@@ -1477,7 +1620,13 @@
       "endFieldId": "f23",
       "cardinality": "many_to_one",
       "updateConstraint": "No action",
-      "deleteConstraint": "No action"
+      "deleteConstraint": "No action",
+      "fields": [
+        {
+          "startFieldId": "f79",
+          "endFieldId": "f23"
+        }
+      ]
     }
   ],
   "notes": [

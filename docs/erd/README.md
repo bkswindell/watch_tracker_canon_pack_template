@@ -2,15 +2,16 @@
 
 ## TL;DR
 
-[`canon-pack-0.1.ddb`](canon-pack-0.1.ddb) and
-[`canon-pack-0.1.drawdb.json`](canon-pack-0.1.drawdb.json) are byte-identical,
-canonical editable DrawDB diagrams for the executable Canon Pack authoring
-contract `0.1.0`. Open a new **Generic** diagram in DrawDB, choose
-**File → Import from → JSON**, and select either file. The explicit JSON export
-is included for tooling and platforms that do not recognize the `.ddb`
-extension. [`canon-pack-0.1.dbml`](canon-pack-0.1.dbml) is a validated portable
-fallback that does not preserve the arranged layout, notes, colors, or subject
-areas.
+[`canon-pack-0.1.drawdb.json`](canon-pack-0.1.drawdb.json) is the canonical
+editable DrawDB diagram for the executable Canon Pack authoring contract
+`0.1.0`. Open a new **Generic** diagram in DrawDB, choose
+**File → Import from → JSON**, and select the JSON file.
+[`canon-pack-0.1.ddb`](canon-pack-0.1.ddb) is a byte-identical compatibility
+copy for clients that expect the `.ddb` extension. JSON is preferred because
+current DrawDB exports native JSON and applies the stricter diagram validator
+to `.json` imports. [`canon-pack-0.1.dbml`](canon-pack-0.1.dbml) is a validated
+portable fallback that does not preserve the arranged layout, notes, colors,
+or subject areas.
 
 ## Purpose
 
@@ -31,11 +32,11 @@ It shows:
 1. Open [DrawDB](https://www.drawdb.app/editor).
 2. Create or open a **Generic** diagram.
 3. Select **File → Import from → JSON**.
-4. Select `canon-pack-0.1.ddb` or `canon-pack-0.1.drawdb.json`.
+4. Select `canon-pack-0.1.drawdb.json`.
 5. Confirm the import.
 
 DrawDB requires the open diagram and imported diagram to use the same database
-mode. Both full DrawDB artifacts declare `database: generic`.
+mode. The canonical JSON declares `database: generic`.
 
 Alternatively, choose **File → Import from → DBML** and select `canon-pack-0.1.dbml`.
 
@@ -70,9 +71,15 @@ The ERD deliberately excludes future Core database concepts such as imported rel
 
 ## Validation
 
-The committed artifacts were checked against DrawDB upstream commit `bb3fdf0a0b088e1508129bfc5eb508e6dfa5bb01`:
+The committed artifacts were checked against DrawDB upstream commit
+`bb3fdf0a0b088e1508129bfc5eb508e6dfa5bb01`. DrawDB does not publish a native
+JSON format-version field, so this source revision is the compatibility pin.
 
-- DrawDB JSON and DDB importer schema: pass;
+- DrawDB JSON importer schema: pass;
+- every relationship includes the runtime `fields` pair and the legacy
+  `startFieldId` / `endFieldId` pair required by the current importer;
+- all field types belong to DrawDB's uppercase Generic datatype set;
+- the DDB compatibility copy imports and contains the complete diagram;
 - JSON and DDB artifacts are byte-identical;
 - relationship table and field targets: pass;
 - Generic database mode: pass; and
