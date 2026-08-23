@@ -10,7 +10,14 @@ import {
 } from './secure-filesystem.js';
 import type { AuthoringPack } from './types.js';
 
-const COLLECTIONS = ['sources', 'containers', 'watchables', 'memberships', 'relationships'] as const;
+const COLLECTIONS = [
+  'sources',
+  'containers',
+  'watchable-types',
+  'watchables',
+  'memberships',
+  'relationships',
+] as const;
 type CollectionName = (typeof COLLECTIONS)[number];
 
 function parseYaml(bytes: Buffer, relativePath: string): unknown {
@@ -55,11 +62,11 @@ export async function loadPack(packRootInput: string): Promise<AuthoringPack> {
       config === null ||
       typeof config !== 'object' ||
       Object.keys(config).sort().join(',') !== 'contractVersion,sourceDirectory' ||
-      config.contractVersion !== '0.1.0' ||
+      config.contractVersion !== '0.2.0' ||
       config.sourceDirectory !== 'src'
     ) {
       throw new Error(
-        'canon-pack.config.yaml must declare only contractVersion 0.1.0 and sourceDirectory src',
+        'canon-pack.config.yaml must declare only contractVersion 0.2.0 and sourceDirectory src',
       );
     }
 
@@ -83,13 +90,14 @@ export async function loadPack(packRootInput: string): Promise<AuthoringPack> {
     );
 
     return {
-      contractVersion: '0.1.0',
+      contractVersion: '0.2.0',
       pack,
       sources: collections[0],
       containers: collections[1],
-      watchables: collections[2],
-      memberships: collections[3],
-      relationships: collections[4],
+      watchableTypes: collections[2],
+      watchables: collections[3],
+      memberships: collections[4],
+      relationships: collections[5],
     } as AuthoringPack;
   } finally {
     if (sourceRoot) await sourceRoot.handle.close();

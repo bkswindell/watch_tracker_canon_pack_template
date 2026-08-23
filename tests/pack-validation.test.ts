@@ -14,13 +14,14 @@ test('validatePack accepts the complete minimal fake Pack', async () => {
   assert.equal(result.ok, true, result.ok ? undefined : JSON.stringify(result.issues));
   if (!result.ok) return;
 
-  assert.equal(result.pack.contractVersion, '0.1.0');
+  assert.equal(result.pack.contractVersion, '0.2.0');
   assert.equal(result.pack.sources.length, 1);
   assert.equal(result.pack.containers.length, 2);
   assert.deepEqual(
-    result.pack.watchables.map((record) => record.kind).sort(),
-    ['episode', 'episode', 'movie', 'short', 'special'],
+    result.pack.watchableTypes.map((record) => record.code).sort(),
+    ['episode', 'lantern-signal', 'movie', 'short', 'special'],
   );
+  assert.equal(result.pack.watchables.length, 5);
   assert.equal(result.pack.memberships.length, 6);
   assert.deepEqual(
     result.pack.relationships.map((record) => record.type).sort(),

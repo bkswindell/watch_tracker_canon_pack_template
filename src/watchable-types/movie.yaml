@@ -1,0 +1,7 @@
+id: 01954123-0000-7000-8000-000000000500
+code: movie
+label: Movie
+displayWeight: 100
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined

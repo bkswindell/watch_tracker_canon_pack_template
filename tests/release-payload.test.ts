@@ -25,6 +25,7 @@ test('release payload validation enforces generated URNs and manifest consistenc
     pack: await jsonFile(artifact, 'data/pack.json'),
     sources: await jsonFile(artifact, 'data/sources.json'),
     containers: await jsonFile(artifact, 'data/containers.json'),
+    watchableTypes: await jsonFile(artifact, 'data/watchable-types.json'),
     watchables: await jsonFile(artifact, 'data/watchables.json'),
     memberships: await jsonFile(artifact, 'data/memberships.json'),
     relationships: await jsonFile(artifact, 'data/relationships.json'),
@@ -36,6 +37,26 @@ test('release payload validation enforces generated URNs and manifest consistenc
   invalidWatchables[0]!.canonicalUrn = 'urn:watch-tracker:invalid';
   const urnIssues = await validateReleasePayloads({ ...payloads, watchables: invalidWatchables });
   assert.ok(urnIssues.some((issue) => issue.code === 'release-payload.canonical-urn'));
+
+  const invalidWatchableTypes = structuredClone(payloads.watchableTypes) as Array<Record<string, unknown>>;
+  invalidWatchableTypes[0]!.canonicalUrn = 'urn:watch-tracker:invalid';
+  const typeUrnIssues = await validateReleasePayloads({
+    ...payloads,
+    watchableTypes: invalidWatchableTypes,
+  });
+  assert.ok(typeUrnIssues.some((issue) => issue.code === 'release-payload.canonical-urn'));
+
+  const danglingWatchables = structuredClone(payloads.watchables) as Array<Record<string, unknown>>;
+  danglingWatchables[0]!.watchableTypeId = '01954123-0000-7000-8000-000000009999';
+  const danglingIssues = await validateReleasePayloads({
+    ...payloads,
+    watchables: danglingWatchables,
+  });
+  assert.ok(
+    danglingIssues.some(
+      (issue) => issue.code === 'release-payload.watchable-type.missing-reference',
+    ),
+  );
 
   const invalidManifest = {
     ...(payloads.manifest as Record<string, unknown>),

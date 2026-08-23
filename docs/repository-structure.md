@@ -11,6 +11,7 @@ The repository is both a reusable template and a valid fake Canon Pack. Editable
 │   ├── pack.yaml
 │   ├── sources/
 │   ├── containers/
+│   ├── watchable-types/
 │   ├── watchables/
 │   ├── memberships/
 │   └── relationships/
@@ -22,7 +23,8 @@ The repository is both a reusable template and a valid fake Canon Pack. Editable
 ├── tests/
 │   └── fixtures/invalid/        Invalid overlay records
 ├── examples/
-│   └── lantern-vale-0.1.0/      Generated importable artifact
+│   ├── lantern-vale-0.1.0/      Immutable historical artifact
+│   └── lantern-vale-0.2.0/      Current generated importable artifact
 ├── docs/
 │   └── erd/                     Generic DrawDB conceptual model
 ├── package.json
@@ -33,13 +35,13 @@ The repository is both a reusable template and a valid fake Canon Pack. Editable
 ## Boundaries
 
 - `src/` is reviewed authoring source. A production Tracker never imports it.
-- `schemas/` defines closed machine-readable syntax for contract `0.1.0`.
+- `schemas/` defines closed machine-readable syntax for contract `0.2.0`.
 - `tooling/` owns loading, semantic validation, canonicalization, compilation, and independent verification.
 - `scripts/` only translate CLI arguments and exit status into tooling calls.
 - `tests/fixtures/invalid/` contains focused overlays applied to temporary copies of the fake Pack; it does not duplicate the complete source tree.
-- `examples/lantern-vale-0.1.0/` is generated, deterministic release evidence and the first Core importer fixture.
+- `examples/lantern-vale-0.2.0/` is generated deterministic release evidence; the `0.1.0` artifact remains unchanged for history.
 - `docs/erd/` contains the editable Generic DrawDB conceptual ERD and a validated DBML fallback; it documents the contract but does not define a Core physical database schema.
 - `dist/`, `node_modules/`, coverage, and logs are ignored and never hand-authored.
 
-See [Canon Pack contract 0.1](canon-pack-contract-0.1.md) for record and artifact semantics and
+See [Canon Pack contract 0.2](canon-pack-contract-0.2.md) for current record and artifact semantics and
 [Canon Pack 0.1 ERD](erd/README.md) for the logical relationship view.

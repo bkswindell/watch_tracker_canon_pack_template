@@ -1,5 +1,5 @@
 id: 01954123-0000-7000-8000-000000000202
-kind: episode
+watchableTypeId: 01954123-0000-7000-8000-000000000501
 slug: duplicate-echo-line
 title: Duplicate Echo Line
 summary: This invalid overlay deliberately reuses another Watchable ID.

@@ -2,9 +2,9 @@
 
 ## TL;DR
 
-`lantern-vale-0.1.0/` is the compiled, independently verifiable release of the fictional Pack authored in the repository root.
+`lantern-vale-0.2.0/` is the current compiled, independently verifiable release of the fictional Pack authored in the repository root. `lantern-vale-0.1.0/` remains an immutable historical artifact.
 
-The example uses invented titles, organizations, identifiers, summaries, and relationships under Apache-2.0. It exercises Movies, Episodes, Specials, Shorts, Series, Seasons, every contract `0.1.0` relationship type, memberships, release facts, external identifiers, and provenance without copying or implying endorsement by a real franchise.
+The current example uses invented titles, organizations, identifiers, summaries, and relationships under Apache-2.0. It exercises built-in Movie, Episode, Special, and Short Watchable Types, the custom Lantern Signal Type, Series, Seasons, every relationship type, memberships, release facts, external identifiers, and provenance without copying or implying endorsement by a real franchise.
 
 Verify it with:
 

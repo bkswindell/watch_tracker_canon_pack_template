@@ -7,6 +7,7 @@ export interface ReleasePayloads {
   pack: unknown;
   sources: unknown;
   containers: unknown;
+  watchableTypes: unknown;
   watchables: unknown;
   memberships: unknown;
   relationships: unknown;
@@ -96,6 +97,7 @@ export async function validateReleasePayloads(
   for (const [collection, value] of [
     ['sources', payloads.sources],
     ['containers', payloads.containers],
+    ['watchable-types', payloads.watchableTypes],
     ['watchables', payloads.watchables],
     ['memberships', payloads.memberships],
     ['relationships', payloads.relationships],
@@ -112,6 +114,12 @@ export async function validateReleasePayloads(
       payloads.containers,
       pack?.id,
       'containers.json',
+      issues,
+    ),
+    watchableTypes: stripEntityUrns(
+      payloads.watchableTypes,
+      pack?.id,
+      'watchable-types.json',
       issues,
     ),
     watchables: stripEntityUrns(

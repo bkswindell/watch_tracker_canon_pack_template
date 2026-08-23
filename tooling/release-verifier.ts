@@ -35,6 +35,7 @@ const DATA_FILES = [
   'pack.json',
   'relationships.json',
   'sources.json',
+  'watchable-types.json',
   'watchables.json',
 ] as const;
 const INVENTORIED_FILES = [
@@ -113,7 +114,7 @@ async function scanRelease(
       files.push(entry.name);
       if (!(ROOT_FILES as readonly string[]).includes(entry.name)) {
         issues.push(
-          issue('release.unlisted-file', `/${entry.name}`, 'File is not permitted by contract 0.1'),
+          issue('release.unlisted-file', `/${entry.name}`, 'File is not permitted by contract 0.2'),
         );
       }
     } else {
@@ -129,7 +130,7 @@ async function scanRelease(
         files.push(relativePath);
         if (!(DATA_FILES as readonly string[]).includes(entry.name)) {
           issues.push(
-            issue('release.unlisted-file', `/${relativePath}`, 'File is not permitted by contract 0.1'),
+            issue('release.unlisted-file', `/${relativePath}`, 'File is not permitted by contract 0.2'),
           );
         }
       } else {
@@ -243,12 +244,12 @@ export async function verifyRelease(
     }
     if (JSON.stringify(inventoryPaths) !== JSON.stringify(INVENTORIED_FILES)) {
       issues.push(
-        issue('inventory.file-set', '/inventory.json', 'Inventory must exactly match contract 0.1'),
+        issue('inventory.file-set', '/inventory.json', 'Inventory must exactly match contract 0.2'),
       );
     }
     if (JSON.stringify(checksumPaths) !== JSON.stringify(CHECKSUMMED_FILES)) {
       issues.push(
-        issue('checksums.file-set', '/checksums.json', 'Checksums must exactly match contract 0.1'),
+        issue('checksums.file-set', '/checksums.json', 'Checksums must exactly match contract 0.2'),
       );
     }
 
@@ -257,7 +258,7 @@ export async function verifyRelease(
     for (const actual of scan.files) {
       if (!expectedSet.has(actual)) {
         issues.push(
-          issue('release.unlisted-file', `/${actual}`, 'File is not permitted by contract 0.1'),
+          issue('release.unlisted-file', `/${actual}`, 'File is not permitted by contract 0.2'),
         );
       }
     }
@@ -290,6 +291,7 @@ export async function verifyRelease(
         pack: parsedFiles.get('data/pack.json'),
         sources: parsedFiles.get('data/sources.json'),
         containers: parsedFiles.get('data/containers.json'),
+        watchableTypes: parsedFiles.get('data/watchable-types.json'),
         watchables: parsedFiles.get('data/watchables.json'),
         memberships: parsedFiles.get('data/memberships.json'),
         relationships: parsedFiles.get('data/relationships.json'),
