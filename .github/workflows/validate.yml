@@ -1,0 +1,68 @@
+name: Validate Canon Pack contract
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce DCO sign-offs
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            range="$BASE_SHA..$HEAD_SHA"
+          elif [[ "$BEFORE_SHA" =~ ^0+$ ]]; then
+            range="$GITHUB_SHA^!"
+          else
+            range="$BEFORE_SHA..$GITHUB_SHA"
+          fi
+          failed=0
+          while read -r commit; do
+            if ! git log -1 --format=%B "$commit" | grep -Eq '^Signed-off-by: .+ <[^>]+>$'; then
+              echo "Missing DCO sign-off: $commit"
+              failed=1
+            fi
+          done < <(git rev-list "$range")
+          exit "$failed"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: Typecheck and test
+        run: npm run check
+
+      - name: Validate fake authoring source
+        run: npm run validate
+
+      - name: Verify committed fake release
+        run: npm run verify:example
+
+      - name: Rebuild fake release
+        run: npm run build:example
+
+      - name: Confirm byte-identical artifact
+        run: diff -r examples/lantern-vale-0.1.0 dist/lantern-vale-0.1.0

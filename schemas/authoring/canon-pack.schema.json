@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://watch-tracker.example/schemas/canon-pack-authoring-0.1.0.json",
+  "title": "Watch Tracker Canon Pack Authoring Contract 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "pack", "sources", "containers", "watchables", "memberships", "relationships"],
+  "properties": {
+    "contractVersion": { "const": "0.1.0" },
+    "pack": { "$ref": "#/$defs/pack" },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "containers": { "type": "array", "items": { "$ref": "#/$defs/container" } },
+    "watchables": { "type": "array", "items": { "$ref": "#/$defs/watchable" } },
+    "memberships": { "type": "array", "items": { "$ref": "#/$defs/membership" } },
+    "relationships": { "type": "array", "items": { "$ref": "#/$defs/relationship" } }
+  },
+  "$defs": {
+    "uuidv7": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "repository", "maintainers", "copyrightContact", "securityContact", "governanceUrl", "takedownPolicyUrl", "provenancePolicyUrl"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "repository": { "type": "string", "format": "uri" },
+        "maintainers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "copyrightContact": { "type": "string", "format": "email" },
+        "securityContact": { "type": "string", "format": "email" },
+        "governanceUrl": { "type": "string", "format": "uri" },
+        "takedownPolicyUrl": { "type": "string", "format": "uri" },
+        "provenancePolicyUrl": { "type": "string", "format": "uri" }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slug", "title", "scope", "version", "license", "owner", "sourcePolicy", "projectRelationship", "compatibility"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidv7" },
+        "slug": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-((?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\\+([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$"
+        },
+        "license": { "$ref": "#/$defs/license" },
+        "owner": { "$ref": "#/$defs/owner" },
+        "sourcePolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["summary", "expressiveContent"],
+          "properties": {
+            "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "expressiveContent": { "const": "prohibited-by-default" }
+          }
+        },
+        "projectRelationship": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["independentlyMaintained", "endorsedByWatchTracker"],
+          "properties": {
+            "independentlyMaintained": { "const": true },
+            "endorsedByWatchTracker": { "const": false }
+          }
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coreSchema"],
+          "properties": {
+            "coreSchema": {
+              "type": "string",
+              "pattern": "^>=(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*) <(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slug", "title", "sourceType", "citation", "url", "retrievedAt", "license"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidv7" },
+        "slug": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "sourceType": { "enum": ["fictional-primary", "official", "open-dataset", "reference"] },
+        "citation": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "retrievedAt": { "type": "string", "format": "date" },
+        "license": { "$ref": "#/$defs/license" }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "method"],
+        "properties": {
+          "sourceId": { "$ref": "#/$defs/uuidv7" },
+          "method": { "enum": ["quoted", "summarized", "inferred", "calculated", "contributor-defined"] },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "container": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "slug", "title", "provenance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidv7" },
+        "kind": { "enum": ["series", "season"] },
+        "slug": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "releaseFact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "precision", "status", "provenance"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "precision": { "const": "day" },
+        "status": { "enum": ["announced", "released"] },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "externalIdentifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namespace", "value", "provenance"],
+      "properties": {
+        "namespace": { "$ref": "#/$defs/slug" },
+        "value": { "type": "string", "minLength": 1 },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "watchable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "slug", "title", "summary", "runtimeMinutes", "firstPublicRelease", "provenance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidv7" },
+        "kind": { "enum": ["movie", "episode", "special", "short"] },
+        "slug": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "runtimeMinutes": { "type": "integer", "minimum": 1 },
+        "firstPublicRelease": { "$ref": "#/$defs/releaseFact" },
+        "externalIdentifiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/externalIdentifier" }
+        },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "membership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "memberId", "containerId", "role", "provenance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidv7" },
+        "memberId": { "$ref": "#/$defs/uuidv7" },
+        "containerId": { "$ref": "#/$defs/uuidv7" },
+        "role": { "enum": ["primary-series", "primary-season", "secondary-series"] },
+        "position": { "type": "integer", "minimum": 1 },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "prerequisiteId", "watchableId", "summary", "provenance"],
+      "properties": {
+        "id": { "$ref": "#/$defs/uuidv7" },
+        "type": { "enum": ["required", "recommended", "sequence", "optional-connection"] },
+        "prerequisiteId": { "$ref": "#/$defs/uuidv7" },
+        "watchableId": { "$ref": "#/$defs/uuidv7" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "provenance": { "$ref": "#/$defs/provenance" }
+      }
+    }
+  }
+}

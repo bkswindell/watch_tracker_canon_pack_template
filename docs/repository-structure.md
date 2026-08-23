@@ -1,54 +1,42 @@
 # Repository Structure
 
-## Foundation-stage layout
+## TL;DR
+
+The repository is both a reusable template and a valid fake Canon Pack. Editable Pack YAML, reusable contract tooling, tests, schemas, and one generated example artifact are intentionally separate.
 
 ```text
 .
-├── README.md
-├── CONTRIBUTING.md
-├── GOVERNANCE.md
-├── CODE_OF_CONDUCT.md
-├── SECURITY.md
-├── COPYRIGHT_POLICY.md
-├── DCO.md
-├── LICENSE
-├── docs/
-│   ├── pack-ownership-and-licensing.md
-│   └── repository-structure.md
+├── canon-pack.config.yaml
+├── src/                         Editable fake Pack YAML
+│   ├── pack.yaml
+│   ├── sources/
+│   ├── containers/
+│   ├── watchables/
+│   ├── memberships/
+│   └── relationships/
 ├── schemas/
-│   └── README.md
-├── src/
-│   └── README.md
+│   ├── authoring/
+│   └── release/
+├── tooling/                     Reusable library modules
+├── scripts/                     Thin CLI adapters
+├── tests/
+│   └── fixtures/invalid/        Invalid overlay records
 ├── examples/
-│   └── README.md
-└── .github/
-    ├── PULL_REQUEST_TEMPLATE.md
-    └── ISSUE_TEMPLATE/
+│   └── lantern-vale-0.1.0/      Generated importable artifact
+├── docs/
+├── package.json
+├── package-lock.json
+└── tsconfig.json
 ```
 
-The foundation does not create speculative schema, source, or build files. Each location explains its intended responsibility until contract `0.1` introduces executable content.
+## Boundaries
 
-## Planned contract-stage additions
+- `src/` is reviewed authoring source. A production Tracker never imports it.
+- `schemas/` defines closed machine-readable syntax for contract `0.1.0`.
+- `tooling/` owns loading, semantic validation, canonicalization, compilation, and independent verification.
+- `scripts/` only translate CLI arguments and exit status into tooling calls.
+- `tests/fixtures/invalid/` contains focused overlays applied to temporary copies of the fake Pack; it does not duplicate the complete source tree.
+- `examples/lantern-vale-0.1.0/` is generated, deterministic release evidence and the first Core importer fixture.
+- `dist/`, `node_modules/`, coverage, and logs are ignored and never hand-authored.
 
-The next milestone may add only what the fake vertical slice exercises:
-
-```text
-canon-pack.config.yaml
-package.json
-schemas/authoring/
-schemas/release/
-src/pack.yaml
-src/sources/
-src/watchables/
-src/containers/
-src/relationships/
-examples/minimal-valid/
-fixtures/invalid/
-scripts/
-```
-
-Generated `dist/` and `reports/` content should not become hand-authored source. Exact commands and ignore rules will be introduced with the executable tooling rather than documented as if they already exist.
-
-## Source and release separation
-
-Editable source may use review-friendly YAML, comments, citations, and decision records. Tracker instances consume normalized JSON release artifacts with manifests, compatibility metadata, file inventories, and checksums. The compiler owns that seam so contributors and consumers do not duplicate normalization logic.
+See [Canon Pack contract 0.1](canon-pack-contract-0.1.md) for record and artifact semantics.

@@ -1,7 +1,12 @@
 # Schemas
 
-Versioned authoring and release schemas will live here when Canon Pack contract `0.1` is implemented.
+## TL;DR
 
-Schemas define structure. Documentation defines semantics, rationale, evidence expectations, and review decisions that cannot be expressed reliably in schema keywords.
+Contract `0.1.0` has two closed JSON Schema surfaces:
 
-The first schema surface will be limited to the fake vertical-slice Pack and the Core importer that consumes it.
+- `authoring/canon-pack.schema.json` validates the aggregated editable YAML record model.
+- `release/control-files.schema.json` validates the manifest, compatibility, inventory, and checksum control objects.
+
+Schemas define machine-checkable structure. [Canon Pack contract 0.1](../docs/canon-pack-contract-0.1.md) defines cross-record semantics, deterministic byte rules, evidence expectations, and review boundaries that JSON Schema cannot express alone.
+
+Schema success is technical contract validation, not legal certification or factual approval.

@@ -1,0 +1,16 @@
+id: 01954123-0000-7000-8000-000000000204
+kind: special
+slug: midwinter-signal
+title: Midwinter Signal
+summary: The valley gathers for a one-night relay across every restored beacon.
+runtimeMinutes: 58
+firstPublicRelease:
+  date: 2024-12-20
+  precision: day
+  status: released
+  provenance:
+    - sourceId: 01954123-0000-7000-8000-000000000002
+      method: contributor-defined
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined

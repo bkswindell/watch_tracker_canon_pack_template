@@ -1,0 +1,8 @@
+id: 01954123-0000-7000-8000-000000000402
+type: required
+prerequisiteId: 01954123-0000-7000-8000-000000000201
+watchableId: 01954123-0000-7000-8000-000000000204
+summary: First Light establishes the restored beacon network used by the Special.
+provenance:
+  - sourceId: 01954123-0000-7000-8000-000000000002
+    method: contributor-defined
