@@ -1,0 +1,26 @@
+name: Contract proposal
+description: Propose a general Canon Pack capability
+title: "[Proposal]: "
+labels: ["proposal"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Pack-author problem
+      description: What general problem cannot be represented or validated today?
+    validations:
+      required: true
+  - type: textarea
+    id: interface
+    attributes:
+      label: Proposed interface and semantics
+      description: Describe the smallest interface and its invariants, errors, compatibility, and review implications.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Fake examples and alternatives
+      description: Use invented data and explain alternatives considered.
+    validations:
+      required: true

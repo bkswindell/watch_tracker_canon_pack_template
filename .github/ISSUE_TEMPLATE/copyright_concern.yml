@@ -1,0 +1,22 @@
+name: Copyright concern
+description: Flag Template material for good-faith review
+title: "[Copyright concern]: "
+labels: ["copyright-review"]
+body:
+  - type: markdown
+    attributes:
+      value: This public form is not a formal legal notice. Do not publish personal information or confidential evidence. Formal notices concerning GitHub-hosted content should use GitHub's DMCA process linked from COPYRIGHT_POLICY.md.
+  - type: input
+    id: material
+    attributes:
+      label: Exact repository material
+      description: Provide the file path, line, commit, release, or URL.
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: Rights concern
+      description: Identify the work and why the Template material should be reviewed.
+    validations:
+      required: true
