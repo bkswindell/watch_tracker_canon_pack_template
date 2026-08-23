@@ -33,7 +33,8 @@ The contract deliberately implements one narrow importable seam. Watch Guides, c
 - Independent artifact verification that rejects changed, missing, unlisted, noncanonical, symlinked, or special files.
 - Valid fake source, invalid overlay fixtures, and a committed importable fake release artifact.
 
-See [Canon Pack contract 0.1](docs/canon-pack-contract-0.1.md).
+See [Canon Pack contract 0.1](docs/canon-pack-contract-0.1.md) and the
+[Generic DrawDB ERD](docs/erd/README.md).
 
 ## Pack ownership and licensing
 
@@ -68,7 +69,7 @@ tooling/                Reusable loader, validator, compiler, and verifier
 scripts/                Thin command-line entry points
 tests/                  Behavior tests and invalid overlay fixtures
 examples/               Independently verifiable compiled fake artifact
-docs/                   Contract, ownership, and repository guidance
+docs/                   Contract, ownership, ERD, and repository guidance
 ```
 
 See [Repository structure](docs/repository-structure.md).

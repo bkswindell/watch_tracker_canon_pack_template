@@ -1,0 +1,152 @@
+// Watch Tracker — Canon Pack 0.1 Conceptual ERD
+// Generic logical model; prefer the .ddb artifact for layout and notes.
+
+Table PACK {
+  id varchar(36) [pk]
+  contract_version text [not null]
+  slug text [unique, not null]
+  title text [not null]
+  scope text [not null]
+  version varchar(64) [not null]
+  license_id text [not null]
+  license_url varchar(2048) [not null]
+  owner_name text [not null]
+  owner_repository varchar(2048) [not null]
+  copyright_contact varchar(320) [not null]
+  security_contact varchar(320) [not null]
+  governance_url varchar(2048) [not null]
+  takedown_policy_url varchar(2048) [not null]
+  provenance_policy_url varchar(2048) [not null]
+  source_policy_summary text [not null]
+  expressive_content text [not null]
+  independently_maintained boolean [not null]
+  endorsed_by_watch_tracker boolean [not null]
+  core_schema_range varchar(128) [not null]
+}
+
+Table PACK_MAINTAINER {
+  pack_id varchar(36) [pk]
+  maintainer_name text [pk]
+}
+
+Table SOURCE {
+  id varchar(36) [pk]
+  pack_id varchar(36) [not null]
+  slug text [not null]
+  title text [not null]
+  source_type text [not null]
+  citation text [not null]
+  url varchar(2048) [not null]
+  retrieved_at date [not null]
+  license_id text [not null]
+  license_url varchar(2048) [not null]
+}
+
+Table ENTITY {
+  id varchar(36) [pk]
+  pack_id varchar(36) [not null]
+  slug text [not null]
+  title text [not null]
+  kind text [not null]
+}
+
+Table CONTAINER {
+  entity_id varchar(36) [pk]
+}
+
+Table WATCHABLE {
+  entity_id varchar(36) [pk]
+  summary text [not null]
+  runtime_minutes integer [not null]
+}
+
+Table FIRST_PUBLIC_RELEASE {
+  watchable_id varchar(36) [pk]
+  release_date date [not null]
+  precision text [not null]
+  status text [not null]
+}
+
+Table EXTERNAL_IDENTIFIER {
+  logical_key text [pk]
+  watchable_id varchar(36) [not null]
+  namespace text [not null]
+  value text [not null]
+}
+
+Table MEMBERSHIP {
+  id varchar(36) [pk]
+  pack_id varchar(36) [not null]
+  member_entity_id varchar(36) [not null]
+  container_entity_id varchar(36) [not null]
+  role text [not null]
+  position integer
+}
+
+Table RELATIONSHIP {
+  id varchar(36) [pk]
+  pack_id varchar(36) [not null]
+  prerequisite_entity_id varchar(36) [not null]
+  watchable_entity_id varchar(36) [not null]
+  relationship_type text [not null]
+  summary text [not null]
+}
+
+Table ENTITY_PROVENANCE {
+  entity_id varchar(36) [pk]
+  source_id varchar(36) [pk]
+  method text [pk]
+  note text
+}
+
+Table FIRST_RELEASE_PROVENANCE {
+  watchable_id varchar(36) [pk]
+  source_id varchar(36) [pk]
+  method text [pk]
+  note text
+}
+
+Table EXTERNAL_ID_PROVENANCE {
+  external_logical_key text [pk]
+  source_id varchar(36) [pk]
+  method text [pk]
+  note text
+}
+
+Table MEMBERSHIP_PROVENANCE {
+  membership_id varchar(36) [pk]
+  source_id varchar(36) [pk]
+  method text [pk]
+  note text
+}
+
+Table RELATIONSHIP_PROVENANCE {
+  relationship_id varchar(36) [pk]
+  source_id varchar(36) [pk]
+  method text [pk]
+  note text
+}
+
+Ref maintainer_belongs_to_pack: PACK_MAINTAINER.pack_id > PACK.id
+Ref source_belongs_to_pack: SOURCE.pack_id > PACK.id
+Ref entity_belongs_to_pack: ENTITY.pack_id > PACK.id
+Ref membership_belongs_to_pack: MEMBERSHIP.pack_id > PACK.id
+Ref relationship_belongs_to_pack: RELATIONSHIP.pack_id > PACK.id
+Ref container_is_entity: CONTAINER.entity_id - ENTITY.id
+Ref watchable_is_entity: WATCHABLE.entity_id - ENTITY.id
+Ref watchable_has_one_first_release: FIRST_PUBLIC_RELEASE.watchable_id - WATCHABLE.entity_id
+Ref watchable_has_external_ids: EXTERNAL_IDENTIFIER.watchable_id > WATCHABLE.entity_id
+Ref membership_member: MEMBERSHIP.member_entity_id > ENTITY.id
+Ref membership_container: MEMBERSHIP.container_entity_id > CONTAINER.entity_id
+Ref relationship_prerequisite: RELATIONSHIP.prerequisite_entity_id > WATCHABLE.entity_id
+Ref relationship_target: RELATIONSHIP.watchable_entity_id > WATCHABLE.entity_id
+Ref entity_prov_owner: ENTITY_PROVENANCE.entity_id > ENTITY.id
+Ref entity_prov_source: ENTITY_PROVENANCE.source_id > SOURCE.id
+Ref release_prov_owner: FIRST_RELEASE_PROVENANCE.watchable_id > FIRST_PUBLIC_RELEASE.watchable_id
+Ref release_prov_source: FIRST_RELEASE_PROVENANCE.source_id > SOURCE.id
+Ref external_prov_owner: EXTERNAL_ID_PROVENANCE.external_logical_key > EXTERNAL_IDENTIFIER.logical_key
+Ref external_prov_source: EXTERNAL_ID_PROVENANCE.source_id > SOURCE.id
+Ref membership_prov_owner: MEMBERSHIP_PROVENANCE.membership_id > MEMBERSHIP.id
+Ref membership_prov_source: MEMBERSHIP_PROVENANCE.source_id > SOURCE.id
+Ref relationship_prov_owner: RELATIONSHIP_PROVENANCE.relationship_id > RELATIONSHIP.id
+Ref relationship_prov_source: RELATIONSHIP_PROVENANCE.source_id > SOURCE.id
