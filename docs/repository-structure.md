@@ -24,6 +24,7 @@ The repository is both a reusable template and a valid fake Canon Pack. Editable
 │   └── fixtures/invalid/        Invalid overlay records
 ├── examples/
 │   ├── lantern-vale-0.1.0/      Immutable historical artifact
+│   ├── lantern-vale-0.2.0/      Immutable historical artifact
 │   └── lantern-vale-0.2.1/      Current generated importable artifact
 ├── docs/
 │   └── erd/                     Generic DrawDB conceptual model
