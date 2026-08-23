@@ -2,7 +2,7 @@ id: 01954123-0000-7000-8000-000000000001
 slug: lantern-vale
 title: Lantern Vale Stories
 scope: Fictional stories about beacon keepers and travelers in Lantern Vale.
-version: 0.2.0
+version: 0.2.1
 license:
   id: Apache-2.0
   url: https://www.apache.org/licenses/LICENSE-2.0

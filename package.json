@@ -1,6 +1,6 @@
 {
   "name": "watch-tracker-canon-pack-template",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Author, validate, and compile source-governed Watch Tracker Canon Packs.",
   "type": "module",
@@ -16,7 +16,7 @@
     "check": "npm run typecheck && npm test",
     "validate:example": "npm run validate -- .",
     "build:example": "npm run build -- . dist",
-    "verify:example": "npm run verify-release -- examples/lantern-vale-0.2.0"
+    "verify:example": "npm run verify-release -- examples/lantern-vale-0.2.1"
   },
   "license": "Apache-2.0",
   "dependencies": {

@@ -4,13 +4,13 @@ A starter repository for authoring, validating, and releasing source-governed Ca
 
 ## TL;DR
 
-Canon Pack contract `0.2.0` is executable. This repository is itself a valid, completely fictional Pack named **Lantern Vale Stories**. Install dependencies, validate the editable YAML, build canonical JSON, and verify the release independently:
+Canon Pack contract `0.2.0` is executable, and the editable example Pack is normalized at version `0.2.1`. This repository is itself a valid, completely fictional Pack named **Lantern Vale Stories**. Install dependencies, validate the editable YAML, build canonical JSON, and verify the release independently:
 
 ```bash
 npm ci
 npm run validate
 npm run build
-npm run verify-release -- dist/lantern-vale-0.2.0
+npm run verify-release -- examples/lantern-vale-0.2.1
 npm test
 ```
 
