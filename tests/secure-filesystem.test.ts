@@ -27,7 +27,7 @@ test('descriptor anchoring survives replacement of the original directory pathna
   }
 });
 
-test('bounded descriptor reads reject a file that grows while it is consumed', async (t) => {
+test('bounded descriptor reads reject a file that grows while it is consumed', { concurrency: false }, async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'canon-pack-read-race-'));
   t.after(async () => rm(root, { recursive: true, force: true }));
   const file = path.join(root, 'value.txt');
@@ -56,36 +56,61 @@ test('bounded descriptor reads reject a file that grows while it is consumed', a
   }
 });
 
-test('bounded descriptor reads probe max plus one byte and reject growth past the limit', async (t) => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'canon-pack-read-max-plus-one-'));
-  t.after(async () => rm(root, { recursive: true, force: true }));
-  const file = path.join(root, 'value.txt');
-  await writeFile(file, 'a');
-  const directory = await openAnchoredDirectory(root);
-  const probe = await open(file, 'r');
-  const prototype = Object.getPrototypeOf(probe) as {
-    read: (...arguments_: unknown[]) => Promise<{ bytesRead: number }>;
-  };
-  await probe.close();
-  const originalRead = prototype.read;
-  let grew = false;
-  prototype.read = async function (...arguments_: unknown[]) {
-    const result = await originalRead.apply(this, arguments_);
-    if (!grew && result.bytesRead > 0) {
-      grew = true;
-      await appendFile(file, 'b');
-    }
-    return result;
-  };
-  try {
-    await assert.rejects(readRegularFile(directory, 'value.txt', 1), /byte limit/i);
-  } finally {
-    prototype.read = originalRead;
-    await directory.handle.close();
+test('bounded descriptor reads never exceed per-file or total budgets during concurrent growth', { concurrency: false }, async (t) => {
+  for (const testCase of [
+    { name: 'per-file', maximumBytes: 1, remainingTotalBytes: 8 },
+    { name: 'total', maximumBytes: 8, remainingTotalBytes: 1 },
+  ]) {
+    await t.test(testCase.name, async (t) => {
+      const root = await mkdtemp(path.join(os.tmpdir(), `canon-pack-read-${testCase.name}-budget-`));
+      t.after(async () => rm(root, { recursive: true, force: true }));
+      const file = path.join(root, 'value.txt');
+      await writeFile(file, 'a');
+      const directory = await openAnchoredDirectory(root);
+      const descriptor = await open(file, 'r');
+      const prototype = Object.getPrototypeOf(descriptor) as {
+        read: (...arguments_: unknown[]) => Promise<{ bytesRead: number }>;
+      };
+      await descriptor.close();
+      const originalRead = prototype.read;
+      let bytesRead = 0;
+      let grew = false;
+      prototype.read = async function (...arguments_: unknown[]) {
+        const result = await originalRead.apply(this, arguments_);
+        bytesRead += result.bytesRead;
+        if (!grew && result.bytesRead > 0) {
+          grew = true;
+          await appendFile(file, 'b');
+        }
+        return result;
+      };
+      try {
+        await assert.rejects(
+          readRegularFile(
+            directory,
+            'value.txt',
+            testCase.maximumBytes,
+            testCase.remainingTotalBytes,
+          ),
+          /byte limit|changed while being read/i,
+        );
+        assert.ok(
+          bytesRead <= testCase.maximumBytes,
+          `read ${bytesRead} bytes with a ${testCase.maximumBytes}-byte per-file budget`,
+        );
+        assert.ok(
+          bytesRead <= testCase.remainingTotalBytes,
+          `read ${bytesRead} bytes with a ${testCase.remainingTotalBytes}-byte total budget`,
+        );
+      } finally {
+        prototype.read = originalRead;
+        await directory.handle.close();
+      }
+    });
   }
 });
 
-test('bounded descriptor reads reject a later file before capturing beyond the remaining total budget', async (t) => {
+test('bounded descriptor reads reject a later file before capturing beyond the remaining total budget', { concurrency: false }, async (t) => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'canon-pack-read-total-budget-'));
   t.after(async () => rm(root, { recursive: true, force: true }));
   await writeFile(path.join(root, 'first.txt'), '123456');

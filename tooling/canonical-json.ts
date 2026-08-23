@@ -29,7 +29,9 @@ function normalize(value: unknown, path: string): JsonValue {
       throw new TypeError(`${path} is not valid JSON: objects must be plain records`);
     }
 
-    const result: { [key: string]: JsonValue } = {};
+    const result: { [key: string]: JsonValue } = Object.create(null) as {
+      [key: string]: JsonValue;
+    };
     for (const key of Object.keys(value).sort(compareCodeUnits)) {
       result[key] = normalize((value as Record<string, unknown>)[key], `${path}.${key}`);
     }
