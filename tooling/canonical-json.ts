@@ -1,3 +1,5 @@
+import { compareCodeUnits } from './deterministic-order.js';
+
 export type JsonPrimitive = null | boolean | number | string;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
 
@@ -28,7 +30,7 @@ function normalize(value: unknown, path: string): JsonValue {
     }
 
     const result: { [key: string]: JsonValue } = {};
-    for (const key of Object.keys(value).sort()) {
+    for (const key of Object.keys(value).sort(compareCodeUnits)) {
       result[key] = normalize((value as Record<string, unknown>)[key], `${path}.${key}`);
     }
     return result;
@@ -37,6 +39,26 @@ function normalize(value: unknown, path: string): JsonValue {
   throw new TypeError(`${path} is not valid JSON: unsupported ${typeof value} value`);
 }
 
+function stringifyCanonical(value: JsonValue, depth: number): string {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+
+  const indentation = '  '.repeat(depth);
+  const childIndentation = '  '.repeat(depth + 1);
+  if (Array.isArray(value)) {
+    if (value.length === 0) return '[]';
+    return `[\n${value.map((item) => `${childIndentation}${stringifyCanonical(item, depth + 1)}`).join(',\n')}\n${indentation}]`;
+  }
+
+  const keys = Object.keys(value).sort(compareCodeUnits);
+  if (keys.length === 0) return '{}';
+  return `{\n${keys
+    .map(
+      (key) =>
+        `${childIndentation}${JSON.stringify(key)}: ${stringifyCanonical(value[key]!, depth + 1)}`,
+    )
+    .join(',\n')}\n${indentation}}`;
+}
+
 export function canonicalJson(value: unknown): string {
-  return `${JSON.stringify(normalize(value, '$'), null, 2)}\n`;
+  return `${stringifyCanonical(normalize(value, '$'), 0)}\n`;
 }

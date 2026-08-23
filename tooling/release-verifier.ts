@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
-import { readdir } from 'node:fs/promises';
+import { opendir } from 'node:fs/promises';
 
 import { canonicalJson } from './canonical-json.js';
+import { CONTRACT_LIMITS } from './contract-limits.js';
+import { compareCodeUnits } from './deterministic-order.js';
 import { validateReleasePayloads } from './release-payload.js';
 import { validateReleaseControls } from './release-schema.js';
 import {
@@ -10,6 +12,7 @@ import {
   readRegularFile,
   type AnchoredDirectory,
 } from './secure-filesystem.js';
+import { parseStrictJson } from './strict-json.js';
 import type { ValidationIssue } from './types.js';
 
 interface InventoryEntry {
@@ -42,9 +45,9 @@ const INVENTORIED_FILES = [
   'compatibility.json',
   ...DATA_FILES.map((name) => `data/${name}`),
   'manifest.json',
-].sort();
-const CHECKSUMMED_FILES = [...INVENTORIED_FILES, 'inventory.json'].sort();
-const RELEASE_FILES = [...CHECKSUMMED_FILES, 'checksums.json'].sort();
+].sort(compareCodeUnits);
+const CHECKSUMMED_FILES = [...INVENTORIED_FILES, 'inventory.json'].sort(compareCodeUnits);
+const RELEASE_FILES = [...CHECKSUMMED_FILES, 'checksums.json'].sort(compareCodeUnits);
 
 export type ReleaseVerificationResult =
   | {
@@ -67,10 +70,18 @@ function parseCanonicalJson(
   bytes: Buffer,
   issues: ValidationIssue[],
 ): unknown {
-  const text = bytes.toString('utf8');
+  let text: string;
+  try {
+    text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch (error) {
+    issues.push(
+      issue('release.invalid-json', `/${relativePath}`, `Invalid UTF-8: ${(error as Error).message}`),
+    );
+    return undefined;
+  }
   let value: unknown;
   try {
-    value = JSON.parse(text);
+    value = parseStrictJson(text);
   } catch (error) {
     issues.push(issue('release.invalid-json', `/${relativePath}`, (error as Error).message));
     return undefined;
@@ -87,31 +98,89 @@ function parseCanonicalJson(
   return value;
 }
 
-async function readReleaseFile(
-  root: AnchoredDirectory,
-  data: AnchoredDirectory | undefined,
-  relativePath: string,
-): Promise<Buffer> {
-  if (relativePath.startsWith('data/')) {
-    if (!data) throw new Error('data directory is unavailable');
-    return readRegularFile(data, relativePath.slice('data/'.length));
-  }
-  return readRegularFile(root, relativePath);
-}
-
 async function scanRelease(
   root: AnchoredDirectory,
   data: AnchoredDirectory | undefined,
-): Promise<{ files: string[]; issues: ValidationIssue[] }> {
+): Promise<{ files: string[]; bytes: Map<string, Buffer>; issues: ValidationIssue[] }> {
   const files: string[] = [];
+  const bytes = new Map<string, Buffer>();
   const issues: ValidationIssue[] = [];
-  for (const entry of await readdir(root.path, { withFileTypes: true })) {
+  let entryCount = 0;
+  let totalBytes = 0;
+
+  const encounter = (): boolean => {
+    entryCount += 1;
+    if (entryCount <= CONTRACT_LIMITS.release.fileCount) return true;
+    issues.push(
+      issue(
+        'release.limit',
+        '/',
+        `Release directory-entry limit exceeded (${CONTRACT_LIMITS.release.fileCount})`,
+      ),
+    );
+    return false;
+  };
+  const capture = async (
+    directory: AnchoredDirectory,
+    name: string,
+    relativePath: string,
+  ): Promise<boolean> => {
+    const remainingTotalBytes = CONTRACT_LIMITS.release.totalBytes - totalBytes;
+    try {
+      const captured = await readRegularFile(
+        directory,
+        name,
+        CONTRACT_LIMITS.release.perFileBytes,
+        remainingTotalBytes,
+      );
+      if (captured.length > remainingTotalBytes) {
+        issues.push(
+          issue(
+            'release.limit',
+            '/',
+            `Release total-byte limit exceeded (${CONTRACT_LIMITS.release.totalBytes})`,
+          ),
+        );
+        return false;
+      }
+      bytes.set(relativePath, captured);
+      totalBytes += captured.length;
+      return true;
+    } catch (error) {
+      const message = (error as Error).message;
+      if (/total-byte limit/i.test(message)) {
+        issues.push(
+          issue(
+            'release.limit',
+            '/',
+            `Release total-byte limit exceeded (${CONTRACT_LIMITS.release.totalBytes})`,
+          ),
+        );
+        return false;
+      }
+      issues.push(
+        issue(
+          /byte limit/i.test(message) ? 'release.limit' : 'release.unsafe-entry',
+          `/${relativePath}`,
+          message,
+        ),
+      );
+      return true;
+    }
+  };
+
+  const rootEntries = await opendir(root.path);
+  for await (const entry of rootEntries) {
+    if (!encounter()) return { files: files.sort(compareCodeUnits), bytes, issues };
     if (entry.name === 'data') {
       if (!entry.isDirectory() || entry.isSymbolicLink()) {
         issues.push(issue('release.unsafe-entry', '/data', 'data must be a regular directory'));
       }
     } else if (entry.isFile() && !entry.isSymbolicLink()) {
       files.push(entry.name);
+      if (!(await capture(root, entry.name, entry.name))) {
+        return { files: files.sort(compareCodeUnits), bytes, issues };
+      }
       if (!(ROOT_FILES as readonly string[]).includes(entry.name)) {
         issues.push(
           issue('release.unlisted-file', `/${entry.name}`, 'File is not permitted by contract 0.2'),
@@ -123,11 +192,17 @@ async function scanRelease(
       );
     }
   }
+
   if (data) {
-    for (const entry of await readdir(data.path, { withFileTypes: true })) {
+    const dataEntries = await opendir(data.path);
+    for await (const entry of dataEntries) {
+      if (!encounter()) return { files: files.sort(compareCodeUnits), bytes, issues };
       const relativePath = `data/${entry.name}`;
       if (entry.isFile() && !entry.isSymbolicLink()) {
         files.push(relativePath);
+        if (!(await capture(data, entry.name, relativePath))) {
+          return { files: files.sort(compareCodeUnits), bytes, issues };
+        }
         if (!(DATA_FILES as readonly string[]).includes(entry.name)) {
           issues.push(
             issue('release.unlisted-file', `/${relativePath}`, 'File is not permitted by contract 0.2'),
@@ -140,7 +215,7 @@ async function scanRelease(
       }
     }
   }
-  return { files: files.sort(), issues };
+  return { files: files.sort(compareCodeUnits), bytes, issues };
 }
 
 function validInventory(value: unknown): value is { files: InventoryEntry[] } {
@@ -151,7 +226,7 @@ function validInventory(value: unknown): value is { files: InventoryEntry[] } {
     if (!entry || typeof entry !== 'object') return false;
     const record = entry as Record<string, unknown>;
     return (
-      Object.keys(record).sort().join(',') === 'bytes,mediaType,path' &&
+      Object.keys(record).sort(compareCodeUnits).join(',') === 'bytes,mediaType,path' &&
       typeof record.path === 'string' &&
       isSafePath(record.path) &&
       record.mediaType === 'application/json' &&
@@ -169,7 +244,7 @@ function validChecksums(value: unknown): value is { algorithm: 'sha256'; files: 
     if (!entry || typeof entry !== 'object') return false;
     const checksum = entry as Record<string, unknown>;
     return (
-      Object.keys(checksum).sort().join(',') === 'path,sha256' &&
+      Object.keys(checksum).sort(compareCodeUnits).join(',') === 'path,sha256' &&
       typeof checksum.path === 'string' &&
       isSafePath(checksum.path) &&
       typeof checksum.sha256 === 'string' &&
@@ -199,16 +274,18 @@ export async function verifyRelease(
 
     const scan = await scanRelease(releaseRoot, dataDirectory);
     issues.push(...scan.issues);
-    const fileBytes = new Map<string, Buffer>();
+    if (scan.issues.some((entry) => entry.code === 'release.limit')) {
+      return { ok: false, issues };
+    }
+    const fileBytes = scan.bytes;
     const parsedFiles = new Map<string, unknown>();
     for (const relativePath of RELEASE_FILES) {
-      try {
-        const bytes = await readReleaseFile(releaseRoot, dataDirectory, relativePath);
-        fileBytes.set(relativePath, bytes);
-        parsedFiles.set(relativePath, parseCanonicalJson(relativePath, bytes, issues));
-      } catch (error) {
-        issues.push(issue('release.missing-file', `/${relativePath}`, (error as Error).message));
+      const bytes = fileBytes.get(relativePath);
+      if (!bytes) {
+        issues.push(issue('release.missing-file', `/${relativePath}`, 'Required file was not captured'));
+        continue;
       }
+      parsedFiles.set(relativePath, parseCanonicalJson(relativePath, bytes, issues));
     }
     const manifestValue = parsedFiles.get('manifest.json');
     const compatibilityValue = parsedFiles.get('compatibility.json');

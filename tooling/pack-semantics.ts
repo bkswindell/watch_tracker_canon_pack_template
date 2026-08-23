@@ -3,6 +3,7 @@ import type {
   Provenance,
   ValidationIssue,
 } from './types.js';
+import { CONTRACT_LIMITS } from './contract-limits.js';
 
 interface IdentifiedRecord {
   id: string;
@@ -263,30 +264,42 @@ function validateMemberships(pack: AuthoringPack, issues: ValidationIssue[]): vo
   });
 }
 
-function hasDependencyCycle(pack: AuthoringPack): boolean {
+type GraphResult = 'acyclic' | 'cycle' | 'node-limit' | 'edge-limit';
+
+function analyzeDependencyGraph(pack: AuthoringPack): GraphResult {
+  if (pack.relationships.length > CONTRACT_LIMITS.graphEdges) return 'edge-limit';
+  const graphNodes = new Set<string>();
+  for (const relationship of pack.relationships) {
+    graphNodes.add(relationship.prerequisiteId);
+    graphNodes.add(relationship.watchableId);
+    if (graphNodes.size > CONTRACT_LIMITS.graphNodes) return 'node-limit';
+  }
+
   const adjacency = new Map<string, string[]>();
+  const indegree = new Map<string, number>();
   for (const relationship of pack.relationships) {
     if (relationship.type !== 'required' && relationship.type !== 'sequence') continue;
+    if (!indegree.has(relationship.prerequisiteId)) indegree.set(relationship.prerequisiteId, 0);
+    indegree.set(relationship.watchableId, (indegree.get(relationship.watchableId) ?? 0) + 1);
     const targets = adjacency.get(relationship.prerequisiteId) ?? [];
     targets.push(relationship.watchableId);
     adjacency.set(relationship.prerequisiteId, targets);
   }
 
-  const visiting = new Set<string>();
-  const visited = new Set<string>();
-  const visit = (id: string): boolean => {
-    if (visiting.has(id)) return true;
-    if (visited.has(id)) return false;
-    visiting.add(id);
+  const ready = [...indegree.entries()]
+    .filter(([, count]) => count === 0)
+    .map(([id]) => id);
+  let visited = 0;
+  for (let index = 0; index < ready.length; index += 1) {
+    const id = ready[index]!;
+    visited += 1;
     for (const target of adjacency.get(id) ?? []) {
-      if (visit(target)) return true;
+      const remaining = indegree.get(target)! - 1;
+      indegree.set(target, remaining);
+      if (remaining === 0) ready.push(target);
     }
-    visiting.delete(id);
-    visited.add(id);
-    return false;
-  };
-
-  return [...adjacency.keys()].some(visit);
+  }
+  return visited === indegree.size ? 'acyclic' : 'cycle';
 }
 
 function validateRelationships(pack: AuthoringPack, issues: ValidationIssue[]): void {
@@ -326,7 +339,22 @@ function validateRelationships(pack: AuthoringPack, issues: ValidationIssue[]): 
     logicalRelationships.add(key);
   });
 
-  if (hasDependencyCycle(pack)) {
+  const graph = analyzeDependencyGraph(pack);
+  if (graph === 'node-limit') {
+    addIssue(
+      issues,
+      'relationship.graph-node-limit',
+      '/relationships',
+      `Relationship graph exceeds the ${CONTRACT_LIMITS.graphNodes} node limit`,
+    );
+  } else if (graph === 'edge-limit') {
+    addIssue(
+      issues,
+      'relationship.graph-edge-limit',
+      '/relationships',
+      `Relationship graph exceeds the ${CONTRACT_LIMITS.graphEdges} edge limit`,
+    );
+  } else if (graph === 'cycle') {
     addIssue(
       issues,
       'relationship.cycle',
