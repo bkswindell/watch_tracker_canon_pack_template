@@ -123,9 +123,9 @@ export async function readRegularFile(
 
     const chunks: Buffer[] = [];
     let consumed = 0;
-    const captureLimit = Math.min(maximumBytes, remainingTotalBytes);
-    while (consumed < captureLimit) {
-      const bytesToRead = Math.min(64 * 1024, captureLimit - consumed);
+    const expectedBytes = before.size;
+    while (consumed < expectedBytes) {
+      const bytesToRead = Math.min(64 * 1024, expectedBytes - consumed);
       const chunk = Buffer.allocUnsafe(bytesToRead);
       const { bytesRead } = await handle.read(chunk, 0, bytesToRead, null);
       if (bytesRead === 0) break;
@@ -133,22 +133,9 @@ export async function readRegularFile(
       consumed += bytesRead;
     }
 
-    if (consumed === captureLimit) {
-      const probe = Buffer.allocUnsafe(1);
-      const { bytesRead } = await handle.read(probe, 0, 1, null);
-      if (bytesRead > 0) {
-        if (remainingTotalBytes < maximumBytes) {
-          throw new Error(
-            `File exceeds remaining total-byte limit (${remainingTotalBytes}): ${relativePath}`,
-          );
-        }
-        throw new Error(`File exceeds per-file byte limit (${maximumBytes}): ${relativePath}`);
-      }
-    }
-
     const after = await handle.stat();
     validateRegularFile(after, relativePath, maximumBytes, remainingTotalBytes);
-    if (before.size !== after.size || after.size !== consumed) {
+    if (before.size !== after.size || consumed !== expectedBytes) {
       throw new Error(`Regular file size changed while being read: ${relativePath}`);
     }
     if (!sameSnapshot(before, after)) {
