@@ -7,15 +7,15 @@ import assert from 'node:assert/strict';
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const workflowPath = resolve(repositoryRoot, '.github/workflows/validate.yml');
 
-test('validation workflow compares the current Canon Pack 0.2.1 artifact', async () => {
+test('validation workflow derives the current artifact identity from source', async () => {
   const workflow = await readFile(workflowPath, 'utf8');
 
   assert.match(
     workflow,
-    /- name: Confirm byte-identical artifact\n\s+run: diff -r examples\/lantern-vale-0\.2\.1 dist\/lantern-vale-0\.2\.1\n/,
+    /- name: Verify current committed fake release\n\s+run: npm run verify:example\n/,
   );
   assert.doesNotMatch(
     workflow,
-    /- name: Confirm byte-identical artifact\n\s+run: diff -r examples\/lantern-vale-0\.2\.0 dist\/lantern-vale-0\.2\.0\n/,
+    /examples\/lantern-vale-0\.2\.1|dist\/lantern-vale-0\.2\.1/,
   );
 });
