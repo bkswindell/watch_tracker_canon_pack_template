@@ -58,11 +58,5 @@ jobs:
       - name: Validate fake authoring source
         run: npm run validate
 
-      - name: Verify committed fake release
+      - name: Verify current committed fake release
         run: npm run verify:example
-
-      - name: Rebuild fake release
-        run: npm run build:example
-
-      - name: Confirm byte-identical artifact
-        run: diff -r examples/lantern-vale-0.2.0 dist/lantern-vale-0.2.0

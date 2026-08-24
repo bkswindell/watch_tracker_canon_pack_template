@@ -1,17 +1,46 @@
-# Canon Pack 0.1 ERD
+# Canon Pack ERD projections
 
-## TL;DR
+## Current projection: Canon Pack 0.2
+
+[`canon-pack-0.2.dbml`](canon-pack-0.2.dbml) is the current portable logical ERD
+for the executable authoring contract `0.2.0` and normalized release artifacts
+such as `0.2.1`. Import it with DrawDB's **File → Import from → DBML** command.
+It documents the Pack, Source, Container, Watchable Type, Watchable, Membership,
+and Relationship records, plus the normalized provenance associations.
+
+This is a logical documentation projection, not an authored JSON/YAML surface
+or a physical Core database schema. In particular, `ENTITY` is an ERD
+supertype for Container and Watchable endpoint/member semantics, and
+`logical_key` on `EXTERNAL_IDENTIFIER` is projection-only. The executable
+contract remains authoritative for field names, allowed values, and validation.
+See [Canon Pack contract 0.2](../canon-pack-contract-0.2.md) and
+[schemas](../../schemas/README.md).
+
+### 0.2 semantic rules represented by the projection
+
+- Pack, Source, Container, Watchable Type, Watchable, Membership, and Relationship durable IDs are immutable lowercase UUIDv7 values. The compiler derives each record's canonical URN; titles, slugs, array positions, Type codes, and external provider identifiers are not identity.
+- Source, Container, Watchable Type, Watchable, Membership, and Relationship records belong to one Pack. Source slugs and entity slugs are unique in their respective Pack namespaces.
+- Every Watchable references exactly one Watchable Type in the same Pack via `watchableTypeId`. The four built-in Type codes (`movie`, `episode`, `special`, `short`) are required; Pack-specific codes are allowed. Series and Season remain Container kinds, not Watchable Types.
+- A Watchable has exactly one first-public-release fact and may have zero or more external identifiers. Membership connects a Watchable or Season to a Series or Season; role and container kind constrain valid cardinalities. Relationship endpoints are distinct Watchables.
+- Every provenance array is projected as one or more rows linking the owning record to a Source, with a provenance method and optional note. Inferred claims require a note, and every source reference resolves within the same Pack.
+- Required and sequence Relationships form an acyclic directed graph; `recommended` and `optional-connection` edges are also directed Watchable-to-Watchable records.
+
+The projection intentionally does not claim that all Generic foreign keys enforce
+these cross-record, endpoint-class, cardinality, or graph rules.
+
+## Historical projection: Canon Pack 0.1
+
+The files below are retained historical artifacts for the executable contract
+`0.1.0`; they are not the current ERD and are not updated for Contract 0.2.
 
 [`canon-pack-0.1.drawdb.json`](canon-pack-0.1.drawdb.json) is the canonical
-editable DrawDB diagram for the executable Canon Pack authoring contract
-`0.1.0`. Open a new **Generic** diagram in DrawDB, choose
-**File → Import from → JSON**, and select the JSON file.
+editable DrawDB diagram for `0.1.0`. Open a new **Generic** diagram in DrawDB,
+choose **File → Import from → JSON**, and select the JSON file.
 [`canon-pack-0.1.ddb`](canon-pack-0.1.ddb) is a byte-identical compatibility
 copy for clients that expect the `.ddb` extension. JSON is preferred because
 current DrawDB exports native JSON and applies the stricter diagram validator
-to `.json` imports. [`canon-pack-0.1.dbml`](canon-pack-0.1.dbml) is a validated
-portable fallback that does not preserve the arranged layout, notes, colors,
-or subject areas.
+to `.json` imports. [`canon-pack-0.1.dbml`](canon-pack-0.1.dbml) is its validated
+portable fallback.
 
 ## Purpose
 
